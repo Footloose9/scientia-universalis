@@ -26,3 +26,12 @@ Visit http://localhost:8000 for the atlas.
 This is an initial research foundation, not an exhaustive encyclopedia or an endorsement of every upstream claim. Published claims, supplied proofs, independently checked statements, finite computations and empirical evidence are distinct.
 
 Original project materials are Apache-2.0 licensed. Linked materials retain their own rights and attribution. No upstream collections or private research are copied into this seed release.
+
+## Expanded atlas (v0.2)
+
+- [Scientific landscape](docs/data/landscape.json)
+- [OpenAI Math catalogue](docs/data/openai-math.json): 379 families, 748 manuscript references and 252 family scope documents at the pinned public revision.
+- [Selected publisher correction notices](docs/data/openai-math-history.json)
+- [Graph diffusion and consensus example](examples/graph_diffusion.py)
+
+Regenerate the public reference catalogue with python tools/build_openai_catalogue.py PATH_TO_PUBLIC_CLONE FULL_COMMIT docs/data/openai-math.json. Catalogue membership and formalization documentation are not proof verification. MSC2020 and APS PhySH are linked, not copied. License metadata NOASSERTION remains unresolved for redistribution.

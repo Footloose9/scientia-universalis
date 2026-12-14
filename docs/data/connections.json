@@ -50,6 +50,74 @@
         },
         "scope": "Exact rational calculation for two series edges; not an independently checked Lean proof or experimental validation."
       }
+    },
+    {
+      "id": "graph-diffusion-consensus",
+      "title": "Graph diffusion and linear consensus",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Network theory"
+      ],
+      "source_model": "Discrete heat exchange with equal heat capacities and insulated boundary",
+      "target_model": "Weighted linear consensus on an undirected graph",
+      "statement": "With constant symmetric positive edge weights and a sufficiently small explicit Euler step, both normalized models have the same update map.",
+      "mapping": {
+        "state": "temperature to scalar agent state",
+        "weight": "normalized thermal conductance to coupling weight",
+        "step": "time increment to update increment"
+      },
+      "premises": [
+        "Equal normalized capacities",
+        "Undirected symmetric positive weights",
+        "No external source or sink",
+        "Step times maximum weighted degree at most one"
+      ],
+      "invariants": [
+        "Sum of state values conserved",
+        "New values lie in previous range",
+        "Sum of squared values does not increase"
+      ],
+      "non_transfer": [
+        "Physical units and heat energy are not identified with agent opinions",
+        "Directed, delayed, nonlinear or externally driven dynamics are excluded",
+        "The explicit step is not an exact arbitrary-time solution"
+      ],
+      "evidence": {
+        "kind": "original exact rational calculation",
+        "script": "examples/graph_diffusion.py",
+        "test": "tests/test_expansion.py",
+        "inputs": {
+          "initial": [
+            "10",
+            "0",
+            "0"
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "step": "1/4"
+        },
+        "expected": {
+          "state": [
+            "15/2",
+            "5/2",
+            "0"
+          ],
+          "sum": "10"
+        },
+        "scope": "Three-node path; 500 finite state/weight fixtures for conservation, range and squared-norm behavior. Not an empirical validation."
+      }
     }
   ]
 }

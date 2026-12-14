@@ -120,6 +120,111 @@
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
       "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "sympy",
+      "domain": "Symbolic mathematics",
+      "repository": "sympy/sympy",
+      "url": "https://github.com/sympy/sympy",
+      "branch": "master",
+      "revision": "01b6ebeb449e853b01e3305bb23338dd3511b0ed",
+      "repository_license": "NOASSERTION",
+      "archived": false,
+      "scope": "Symbolic algebra, calculus and equation manipulation.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "scipy",
+      "domain": "Scientific computing",
+      "repository": "scipy/scipy",
+      "url": "https://github.com/scipy/scipy",
+      "branch": "main",
+      "revision": "0ef9ba99d71aa785e068d870f3a6ff4bbab5e787",
+      "repository_license": "BSD-3-Clause",
+      "archived": false,
+      "scope": "Numerical algorithms and scientific computing.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "sagemath",
+      "domain": "Mathematical computation",
+      "repository": "sagemath/sage",
+      "url": "https://github.com/sagemath/sage",
+      "branch": "develop",
+      "revision": "6a8ccf05caaac271b2da4cbd3f5403535e0292e6",
+      "repository_license": "NOASSERTION",
+      "archived": false,
+      "scope": "Mathematical computation across many disciplines.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "networkx",
+      "domain": "Graph theory",
+      "repository": "networkx/networkx",
+      "url": "https://github.com/networkx/networkx",
+      "branch": "main",
+      "revision": "78192bab48d7ddd56da50d5b6e9884c19867cdd5",
+      "repository_license": "NOASSERTION",
+      "archived": false,
+      "scope": "Graph structures and network algorithms.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "einsteinpy",
+      "domain": "Relativity",
+      "repository": "einsteinpy/einsteinpy",
+      "url": "https://github.com/einsteinpy/einsteinpy",
+      "branch": "main",
+      "revision": "677dfefd3b9baab7e62245021f38d8717041f45b",
+      "repository_license": "MIT",
+      "archived": false,
+      "scope": "Relativistic calculations and geodesics.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "astropy",
+      "domain": "Astronomy",
+      "repository": "astropy/astropy",
+      "url": "https://github.com/astropy/astropy",
+      "branch": "main",
+      "revision": "4570def0d4e09c4e4c54a45de0bc7377e883f17a",
+      "repository_license": "BSD-3-Clause",
+      "archived": false,
+      "scope": "Astronomical data, units and coordinate calculations.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "qutip",
+      "domain": "Quantum physics",
+      "repository": "qutip/qutip",
+      "url": "https://github.com/qutip/qutip",
+      "branch": "master",
+      "revision": "a4e45100fcbb5dad02dcef09092ec18bdd1c0ea2",
+      "repository_license": "BSD-3-Clause",
+      "archived": false,
+      "scope": "Numerical quantum dynamics and quantum information.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
     }
   ],
   "reference_resources": [
@@ -143,6 +248,27 @@
       "scope": "Research discovery; distinguish paper versions and individual licenses.",
       "revision": null,
       "rights": "Reference only; item-specific terms."
+    },
+    {
+      "id": "msc2020",
+      "url": "https://msc2020.org/",
+      "scope": "Mathematics classification reference; not copied into this atlas.",
+      "revision": "MSC2020",
+      "rights": "CC BY-NC-SA; linked only."
+    },
+    {
+      "id": "physh",
+      "url": "https://physh-alpha.aps.org/",
+      "scope": "Physics classification reference; not copied into this atlas.",
+      "revision": null,
+      "rights": "Review applicable terms; reference only."
+    },
+    {
+      "id": "openstax",
+      "url": "https://openstax.org/subjects/science",
+      "scope": "Open scientific textbooks; check individual edition and rights.",
+      "revision": null,
+      "rights": "Item-level licensing; reference only."
     }
   ]
 }

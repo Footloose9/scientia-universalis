@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "publisher": "OpenAI",
+  "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "scope": "Selected publisher notices; not a complete dependency graph or independent proof assessment.",
+  "events": [
+    {
+      "date": "2026-10-07",
+      "kind": "Withdrawals",
+      "count": 3,
+      "source": "history.md#L101-L111",
+      "titles": [
+        "Algebraicity of Weil classes on split abelian eightfolds",
+        "Algebraicity of Kuga-Satake Correspondences for K3 Surfaces",
+        "The rational Hodge conjecture for products of K3 surfaces"
+      ],
+      "summary": "A reported sign error affected a supporting construction and two dependent manuscripts."
+    },
+    {
+      "date": "2026-10-07",
+      "kind": "Proof or statement repairs",
+      "count": 14,
+      "source": "history.md#L113-L121",
+      "summary": "Publisher reports repairs and clarified assumptions or dependencies."
+    },
+    {
+      "date": "2026-10-07",
+      "kind": "Citation updates",
+      "count": 13,
+      "source": "history.md#L123",
+      "summary": "Publisher reports reference and version updates."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "New manuscripts",
+      "count": 12,
+      "source": "history.md#L5-L31",
+      "summary": "Publisher announces new results; independent verification remains separate."
+    }
+  ]
+}

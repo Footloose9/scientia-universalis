@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scope": "Original non-exhaustive discovery landscape; neither a copy nor an official crosswalk of MSC2020 or PhySH.",
+  "references": [
+    {
+      "name": "MSC2020",
+      "url": "https://msc2020.org/",
+      "rights": "CC BY-NC-SA; linked only"
+    },
+    {
+      "name": "APS PhySH",
+      "url": "https://physh-alpha.aps.org/",
+      "rights": "Referenced; review terms before copying"
+    }
+  ],
+  "domains": [
+    {
+      "id": "mathematics",
+      "title": "Mathematics",
+      "topics": [
+        "Logic and foundations",
+        "Algebra",
+        "Number theory",
+        "Geometry and topology",
+        "Real and complex analysis",
+        "Differential equations",
+        "Probability and statistics",
+        "Discrete mathematics",
+        "Numerical analysis",
+        "Optimization"
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "topics": [
+        "Classical mechanics",
+        "Thermodynamics",
+        "Electromagnetism",
+        "Optics",
+        "Quantum mechanics",
+        "Statistical physics",
+        "Condensed matter",
+        "Relativity",
+        "Particle physics",
+        "Astrophysics and cosmology"
+      ]
+    },
+    {
+      "id": "shared",
+      "title": "Shared mathematical structures",
+      "topics": [
+        "Conservation",
+        "Symmetry",
+        "Graph Laplacians",
+        "Fourier analysis",
+        "Tensor algebra",
+        "Variational principles",
+        "Information and entropy",
+        "Dynamical systems",
+        "Dimensional analysis",
+        "Verification and computation"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "structure": "Graph Laplacians",
+      "domains": [
+        "Classical mechanics",
+        "Thermodynamics",
+        "Electromagnetism"
+      ],
+      "status": "research_direction"
+    },
+    {
+      "structure": "Fourier analysis",
+      "domains": [
+        "Optics",
+        "Quantum mechanics",
+        "Differential equations"
+      ],
+      "status": "research_direction"
+    },
+    {
+      "structure": "Symmetry",
+      "domains": [
+        "Geometry and topology",
+        "Classical mechanics",
+        "Particle physics"
+      ],
+      "status": "research_direction"
+    }
+  ]
+}
