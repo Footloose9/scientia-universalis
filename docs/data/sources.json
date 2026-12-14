@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "openai-math",
+      "domain": "Mathematics research",
+      "repository": "openai/math",
+      "url": "https://github.com/openai/math",
+      "branch": "main",
+      "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Research manuscripts and proof artifacts; verification varies by result.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "mathlib",
+      "domain": "Formal mathematics",
+      "repository": "leanprover-community/mathlib4",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "branch": "master",
+      "revision": "bcc06535f883616dc5bbe0d6717b96c876d316f6",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Definitions, theorems and proof infrastructure.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "physlib",
+      "domain": "Physics",
+      "repository": "leanprover-community/physlib",
+      "url": "https://github.com/leanprover-community/physlib",
+      "branch": "master",
+      "revision": "70378f5d7387a7bf5c8251f08e2f8be988fe00a9",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Formal physics and quantum information; review varies by component.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "formal-conjectures",
+      "domain": "Open problems",
+      "repository": "google-deepmind/formal-conjectures",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "branch": "main",
+      "revision": "dafc97c41c5b3807281840878d096534769e7876",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Formal conjecture statements; individual content may have separate terms.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "scilean",
+      "domain": "Scientific computing",
+      "repository": "lecopivo/SciLean",
+      "url": "https://github.com/lecopivo/SciLean",
+      "branch": "master",
+      "revision": "95f8119a2884e9c41f82136523bd5568ea7075c5",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Experimental symbolic and numerical computing.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "cslib",
+      "domain": "Computer science",
+      "repository": "leanprover/cslib",
+      "url": "https://github.com/leanprover/cslib",
+      "branch": "main",
+      "revision": "131fe0f921d4eefd1ba65be460cd4036ded60763",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Formal computer science.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "lean4",
+      "domain": "Verification",
+      "repository": "leanprover/lean4",
+      "url": "https://github.com/leanprover/lean4",
+      "branch": "master",
+      "revision": "253896bd3a512273d1a65f9a2c1e137725feff79",
+      "repository_license": "Apache-2.0",
+      "archived": false,
+      "scope": "Theorem prover and programming language.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    },
+    {
+      "id": "comparator",
+      "domain": "Verification",
+      "repository": "leanprover/comparator",
+      "url": "https://github.com/leanprover/comparator",
+      "branch": "master",
+      "revision": "865edc14486c3388e9225daa971da8e157488c3e",
+      "repository_license": "Apache-2.0",
+      "archived": true,
+      "scope": "Archived proof-comparison reference; compatibility requires review.",
+      "observed_on": "2026-12-13",
+      "acquisition": "reference_only",
+      "verification": "upstream_metadata_observed",
+      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+    }
+  ],
+  "reference_resources": [
+    {
+      "id": "nist-constants",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "scope": "Physical constants and uncertainties; resolve release and units before numerical use.",
+      "revision": null,
+      "rights": "Review applicable terms; reference only."
+    },
+    {
+      "id": "bipm-si",
+      "url": "https://www.bipm.org/en/publications/si-brochure",
+      "scope": "SI units; identify edition before citation.",
+      "revision": null,
+      "rights": "Review applicable terms; reference only."
+    },
+    {
+      "id": "arxiv",
+      "url": "https://arxiv.org/",
+      "scope": "Research discovery; distinguish paper versions and individual licenses.",
+      "revision": null,
+      "rights": "Reference only; item-specific terms."
+    }
+  ]
+}

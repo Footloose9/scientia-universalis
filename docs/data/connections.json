@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "connections": [
+    {
+      "id": "linear-resistive-network",
+      "title": "Steady electrical and thermal networks",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Network theory"
+      ],
+      "source_model": "Linear DC resistive circuit",
+      "target_model": "Steady conductive thermal network",
+      "statement": "With positive constant edge resistances, fixed boundary potentials and zero internal injections, both idealized models obey the same weighted graph conservation equations.",
+      "mapping": {
+        "potential": "voltage (V) to temperature (K)",
+        "flow": "current (A) to heat flow (W)",
+        "resistance": "electrical resistance (ohm) to thermal resistance (K/W)"
+      },
+      "premises": [
+        "Linear time-independent edge laws",
+        "Positive constant resistance",
+        "No source at the interior node",
+        "Fixed endpoint potentials",
+        "Compare numerical structures, not physical units"
+      ],
+      "invariants": [
+        "Conservation of signed flow at interior vertices",
+        "Unique interior solution in a connected two-edge network with fixed boundaries",
+        "Linear superposition with fixed conductances"
+      ],
+      "non_transfer": [
+        "Physical units and energy expressions are not identified",
+        "Thermal transients, radiation, temperature-dependent conductivity, capacitance and nonlinear components are excluded"
+      ],
+      "evidence": {
+        "kind": "original finite rational example",
+        "script": "examples/resistive_network.py",
+        "test": "tests/test_atlas.py",
+        "inputs": {
+          "left": "310",
+          "right": "300",
+          "r1": "2",
+          "r2": "3"
+        },
+        "expected": {
+          "flow": "2",
+          "middle": "306"
+        },
+        "scope": "Exact rational calculation for two series edges; not an independently checked Lean proof or experimental validation."
+      }
+    }
+  ]
+}
