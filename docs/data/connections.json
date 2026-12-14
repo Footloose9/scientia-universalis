@@ -118,6 +118,255 @@
         },
         "scope": "Three-node path; 500 finite state/weight fixtures for conservation, range and squared-norm behavior. Not an empirical validation."
       }
+    },
+    {
+      "id": "fourier-periodic-systems",
+      "title": "Fourier transform and periodic linear systems",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Signal processing"
+      ],
+      "source_model": "Four-sample periodic signal",
+      "target_model": "Frequency-coordinate representation",
+      "statement": "The four-point discrete Fourier transform converts circular convolution to componentwise multiplication.",
+      "mapping": {
+        "samples": "frequency coefficients",
+        "circular convolution": "componentwise multiplication"
+      },
+      "premises": [
+        "Four samples in Gaussian rationals",
+        "Periodic boundary convention",
+        "Unnormalized forward transform, inverse divided by four"
+      ],
+      "invariants": [
+        "Exact inverse",
+        "Parseval norm relation with factor four",
+        "Circular convolution theorem"
+      ],
+      "non_transfer": [
+        "No automatic transfer to continuous transforms or nonperiodic boundaries",
+        "No performance claim for general FFT algorithms"
+      ],
+      "evidence": {
+        "kind": "original exact finite calculation and elementary derivation",
+        "script": "examples/structural_invariants.py",
+        "test": "tests/test_structures.py",
+        "derivation": "docs/structural-invariants.md",
+        "inputs": {
+          "signal": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "expected": {
+          "transform": [
+            "10",
+            "-2+2i",
+            "-2",
+            "-2-2i"
+          ],
+          "input_squared_norm": "30",
+          "output_squared_norm": "120"
+        },
+        "scope": "82 inversion/norm cases and 256 binary convolution pairs; exact arithmetic."
+      }
+    },
+    {
+      "id": "graph-relabeling",
+      "title": "Symmetry and graph relabeling",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Network theory"
+      ],
+      "source_model": "Weighted graph diffusion",
+      "target_model": "Relabeled graph consensus",
+      "statement": "Permuting vertices, state and weighted edges together preserves the update under the corresponding permutation.",
+      "mapping": {
+        "state": "permuted state",
+        "Laplacian": "P L P transpose"
+      },
+      "premises": [
+        "Bijection of vertices",
+        "Weights and edges transformed consistently",
+        "Same admissible step"
+      ],
+      "invariants": [
+        "Permutation equivariance",
+        "Conserved total",
+        "Same physical model under coordinate relabeling"
+      ],
+      "non_transfer": [
+        "Changing weights is not relabeling",
+        "Not a general physical symmetry or Noether theorem"
+      ],
+      "evidence": {
+        "kind": "original exact finite calculation and elementary derivation",
+        "script": "examples/structural_invariants.py",
+        "test": "tests/test_structures.py",
+        "derivation": "docs/structural-invariants.md",
+        "inputs": {
+          "state": [
+            "10",
+            "0",
+            "0"
+          ],
+          "weights": [
+            "1",
+            "2"
+          ],
+          "step": "1/4",
+          "permutation": [
+            2,
+            1,
+            0
+          ]
+        },
+        "expected": {
+          "original": [
+            "15/2",
+            "5/2",
+            "0"
+          ],
+          "relabeled": [
+            "0",
+            "5/2",
+            "15/2"
+          ]
+        },
+        "scope": "162 state/permutation fixtures using the existing graph diffusion function."
+      }
+    },
+    {
+      "id": "bilinear-coordinate-invariance",
+      "title": "Bilinear forms and coordinate changes",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Geometry"
+      ],
+      "source_model": "Bilinear form in original coordinates",
+      "target_model": "Same form in new basis",
+      "statement": "The scalar x transpose G y equals u transpose P transpose G P v when x=P u and y=P v.",
+      "mapping": {
+        "vectors": "x=P u, y=P v",
+        "form": "H=P transpose G P"
+      },
+      "premises": [
+        "Rational two-dimensional vectors",
+        "Invertible basis transformation",
+        "Consistent transformation of the form"
+      ],
+      "invariants": [
+        "Scalar bilinear evaluation",
+        "Nondegeneracy under invertible congruence"
+      ],
+      "non_transfer": [
+        "Not a full tensor calculus",
+        "Ordinary Euclidean coordinate norm need not be preserved"
+      ],
+      "evidence": {
+        "kind": "original exact finite calculation and elementary derivation",
+        "script": "examples/structural_invariants.py",
+        "test": "tests/test_structures.py",
+        "derivation": "docs/structural-invariants.md",
+        "inputs": {
+          "G": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "P": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "u": [
+            1,
+            2
+          ],
+          "v": [
+            2,
+            -1
+          ]
+        },
+        "expected": {
+          "H": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "scalar": "-1"
+        },
+        "scope": "All invertible ternary 2x2 basis matrices and ternary vector pairs for one fixed G."
+      }
+    },
+    {
+      "id": "joint-information",
+      "title": "Pairwise statistics versus joint information",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Information theory",
+        "Statistics"
+      ],
+      "source_model": "Uniform binary cube",
+      "target_model": "Uniform even-parity triples",
+      "statement": "Identical one- and two-coordinate distributions do not imply identical joint distributions.",
+      "mapping": {
+        "observations": "coordinate projections",
+        "joint constraints": "parity relation"
+      },
+      "premises": [
+        "Uniform distribution on each finite support",
+        "Binary triples",
+        "Compare identical coordinate subsets"
+      ],
+      "invariants": [
+        "One-coordinate and pairwise marginals agree"
+      ],
+      "non_transfer": [
+        "Joint support differs",
+        "Third bit determined only in parity model",
+        "No identification of Shannon and thermodynamic entropy"
+      ],
+      "evidence": {
+        "kind": "original exact finite calculation and elementary derivation",
+        "script": "examples/structural_invariants.py",
+        "test": "tests/test_structures.py",
+        "derivation": "docs/structural-invariants.md",
+        "inputs": {
+          "full_outcomes": 8,
+          "parity_outcomes": 4
+        },
+        "expected": {
+          "full_entropy_bits": "3",
+          "parity_entropy_bits": "2",
+          "equal_proper_marginals": "true"
+        },
+        "scope": "All six one- and two-coordinate projections compared including exact rational probabilities."
+      }
     }
   ]
 }

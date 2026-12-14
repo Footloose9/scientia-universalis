@@ -35,3 +35,7 @@ Original project materials are Apache-2.0 licensed. Linked materials retain thei
 - [Graph diffusion and consensus example](examples/graph_diffusion.py)
 
 Regenerate the public reference catalogue with python tools/build_openai_catalogue.py PATH_TO_PUBLIC_CLONE FULL_COMMIT docs/data/openai-math.json. Catalogue membership and formalization documentation are not proof verification. MSC2020 and APS PhySH are linked, not copied. License metadata NOASSERTION remains unresolved for redistribution.
+
+## Structural invariants (v0.3)
+
+Four new reproducible cross-domain examples cover Fourier transforms, graph relabeling, bilinear coordinate invariance, and joint information. See [derivations and limitations](docs/structural-invariants.md). All use exact finite arithmetic, not empirical proof or validation of OpenAI research claims.
