@@ -43,3 +43,7 @@ Four new reproducible cross-domain examples cover Fourier transforms, graph rela
 ## Variational principles and certificates (v0.4)
 
 Four new connections cover quadratic variational minima, reversible Hamiltonian integration, exact primal-dual and infeasibility certificates, and discrete entropy ordering. See [derivations and scope](docs/variational-certificates.md). These are exact elementary examples, not verification of advanced upstream research claims.
+
+## Composed scientific relationships (v0.5)
+
+Four new records connect prior examples through exact spectral diffusion, entropy of conserved mass, coordinate-transformed Hamiltonian evolution and transported optimization certificates. See [derivations and boundaries](docs/composed-transfers.md). Dependency references describe the supporting atlas records; they are not a general formal proof graph. The examples explicitly show where invariants fail to transfer.

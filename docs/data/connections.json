@@ -593,6 +593,285 @@
         },
         "scope": "124 count triples with all six permutations and 192 admissible pair-averaging cases."
       }
+    },
+    {
+      "id": "spectral-diffusion-energy",
+      "title": "Fourier modes, diffusion and Dirichlet energy",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Computational science"
+      ],
+      "source_model": "Unit-weight four-cycle diffusion",
+      "target_model": "Fourier-mode update",
+      "statement": "The four-point DFT diagonalizes the cycle Laplacian. Applying spectral multipliers reproduces the direct diffusion update.",
+      "mapping": {
+        "graph Laplacian": "eigenvalues 0,2,4,2",
+        "step": "multipliers 1,1-2h,1-4h,1-2h"
+      },
+      "premises": [
+        "Four-cycle, unit weights",
+        "Rational real state",
+        "0 <= h <= 1/2"
+      ],
+      "invariants": [
+        "Zero mode and total state",
+        "Nonincreasing quadratic Dirichlet energy",
+        "Exact direct and spectral update agreement"
+      ],
+      "non_transfer": [
+        "Nonincreasing energy is not strict decay",
+        "Alternating mode at h=1/2 oscillates",
+        "Arbitrary graphs need not have this DFT basis"
+      ],
+      "depends_on": [
+        "graph-diffusion-consensus",
+        "fourier-periodic-systems",
+        "dirichlet-minimum"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and composed exact computation",
+        "script": "examples/composed_transfers.py",
+        "test": "tests/test_composed.py",
+        "derivation": "docs/composed-transfers.md",
+        "inputs": {
+          "state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "h": "1/4"
+        },
+        "expected": {
+          "state": [
+            "2",
+            "1",
+            "0",
+            "1"
+          ],
+          "energy_before": "16",
+          "energy_after": "2"
+        },
+        "scope": "324 state/step fixtures and an explicit nonconvergence counterexample."
+      }
+    },
+    {
+      "id": "conserved-mass-entropy",
+      "title": "Mass conservation and information mixing",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Computational science"
+      ],
+      "source_model": "Symmetric weighted graph diffusion",
+      "target_model": "Normalized discrete probability mixing",
+      "statement": "For nonnegative positive-total mass and an admissible symmetric diffusion step, the update is doubly stochastic, preserving total and not decreasing Shannon entropy.",
+      "mapping": {
+        "mass": "normalized probabilities",
+        "diffusion matrix": "doubly stochastic mixing",
+        "rational masses": "common-denominator integer counts"
+      },
+      "premises": [
+        "Nonnegative rational masses with positive total",
+        "Symmetric positive weights",
+        "Admissible explicit step"
+      ],
+      "invariants": [
+        "Total mass",
+        "Nonnegative states",
+        "Nondecreasing Shannon entropy"
+      ],
+      "non_transfer": [
+        "Conservation by itself is insufficient",
+        "Signed states are outside probability interpretation",
+        "No claim about physical thermodynamic entropy"
+      ],
+      "depends_on": [
+        "graph-diffusion-consensus",
+        "entropy-mixing"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and composed exact computation",
+        "script": "examples/composed_transfers.py",
+        "test": "tests/test_composed.py",
+        "derivation": "docs/composed-transfers.md",
+        "inputs": {
+          "state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "h": "1/4"
+        },
+        "expected": {
+          "state": [
+            "2",
+            "1",
+            "0",
+            "1"
+          ],
+          "entropy_before_bits": "0",
+          "entropy_after_bits": "3/2"
+        },
+        "scope": "156 path state/weight/step fixtures, plus a four-cycle example. Exact entropy ordering."
+      }
+    },
+    {
+      "id": "coordinate-hamiltonian",
+      "title": "Coordinate changes and Hamiltonian invariance",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Computational science"
+      ],
+      "source_model": "Normalized oscillator midpoint map",
+      "target_model": "Conjugated map in a new basis",
+      "statement": "Consistently transforming both the state and the quadratic energy preserves the midpoint map energy under an invertible change of coordinates.",
+      "mapping": {
+        "state": "x=P u",
+        "evolution": "P inverse R_h P",
+        "metric": "P transpose P"
+      },
+      "premises": [
+        "Invertible rational 2x2 basis",
+        "Normalized quadratic oscillator",
+        "Rational midpoint step"
+      ],
+      "invariants": [
+        "Transformed quadratic energy",
+        "Reversibility",
+        "Composition of basis changes"
+      ],
+      "non_transfer": [
+        "Untransformed Euclidean norm need not agree",
+        "Not arbitrary nonlinear Hamiltonian energy conservation"
+      ],
+      "depends_on": [
+        "bilinear-coordinate-invariance",
+        "hamiltonian-midpoint"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and composed exact computation",
+        "script": "examples/composed_transfers.py",
+        "test": "tests/test_composed.py",
+        "derivation": "docs/composed-transfers.md",
+        "inputs": {
+          "u": [
+            1,
+            0
+          ],
+          "P": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "h": "1"
+        },
+        "expected": {
+          "next_state": [
+            "3/5",
+            "-8/5"
+          ],
+          "energy_before": "2",
+          "energy_after": "2"
+        },
+        "scope": "16 composed basis pairs, 144 oscillator cases and an untransformed-norm counterexample."
+      }
+    },
+    {
+      "id": "transport-optimization-certificates",
+      "title": "Transport and composition of optimization certificates",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Computational science"
+      ],
+      "source_model": "Rational linear maximization",
+      "target_model": "Positive diagonal variable substitution",
+      "statement": "Substituting x=D z with positive diagonal D preserves primal and dual feasibility and objectives, and composes by multiplying scales.",
+      "mapping": {
+        "variable": "z=D inverse x",
+        "constraint matrix": "A D",
+        "objective": "D c",
+        "dual witness": "unchanged"
+      },
+      "premises": [
+        "Positive rational diagonal scales",
+        "Matching variable dimensions",
+        "Original LP constraint and nonnegative domain"
+      ],
+      "invariants": [
+        "Primal and dual feasibility",
+        "Objective values",
+        "Certified optimality",
+        "Sequential and composed scale maps agree"
+      ],
+      "non_transfer": [
+        "Negative or singular scales invalid",
+        "Arbitrary linear maps may not preserve the nonnegative orthant",
+        "Not integer optimization"
+      ],
+      "depends_on": [
+        "lp-duality",
+        "bilinear-coordinate-invariance"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and composed exact computation",
+        "script": "examples/composed_transfers.py",
+        "test": "tests/test_composed.py",
+        "derivation": "docs/composed-transfers.md",
+        "inputs": {
+          "A": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "c": [
+            3,
+            2
+          ],
+          "x": [
+            2,
+            2
+          ],
+          "y": [
+            2,
+            1
+          ],
+          "scales": [
+            "2",
+            "1/2"
+          ]
+        },
+        "expected": {
+          "transformed_primal": [
+            "1",
+            "4"
+          ],
+          "optimum": "10"
+        },
+        "scope": "36 witness/scale cases, including invalid witnesses, and four sequential-versus-composed scale cases."
+      }
     }
   ]
 }
