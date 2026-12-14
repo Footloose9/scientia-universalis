@@ -367,6 +367,232 @@
         },
         "scope": "All six one- and two-coordinate projections compared including exact rational probabilities."
       }
+    },
+    {
+      "id": "dirichlet-minimum",
+      "title": "Network balance and variational minimization",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Optimization"
+      ],
+      "source_model": "Two-edge resistive network",
+      "target_model": "Strictly convex quadratic functional",
+      "statement": "The interior balance solution uniquely minimizes the quadratic Dirichlet functional.",
+      "mapping": {
+        "balance": "stationary derivative",
+        "resistance": "reciprocal quadratic weight"
+      },
+      "premises": [
+        "Positive constant resistances",
+        "Fixed endpoints",
+        "One interior scalar"
+      ],
+      "invariants": [
+        "Same interior solution",
+        "Exact nonnegative quadratic energy difference"
+      ],
+      "non_transfer": [
+        "General stationary points need not minimize",
+        "Functional and physical power have distinct units and factors"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and exact computation",
+        "script": "examples/variational_certificates.py",
+        "test": "tests/test_variational.py",
+        "derivation": "docs/variational-certificates.md",
+        "inputs": {
+          "left": "10",
+          "right": "0",
+          "r1": "2",
+          "r2": "3"
+        },
+        "expected": {
+          "middle": "6",
+          "minimum_energy": "10"
+        },
+        "scope": "225 boundary/resistance fixtures, five perturbations each; exact quadratic identity."
+      }
+    },
+    {
+      "id": "hamiltonian-midpoint",
+      "title": "Hamiltonian evolution and reversible numerical maps",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Physics",
+        "Numerical analysis"
+      ],
+      "source_model": "Normalized harmonic oscillator",
+      "target_model": "Implicit midpoint update",
+      "statement": "The rational midpoint step preserves quadratic Hamiltonian energy and phase-space area, and is reversed by changing the step sign.",
+      "mapping": {
+        "position and momentum": "two-dimensional state",
+        "midpoint step": "rational rotation matrix"
+      },
+      "premises": [
+        "Unit normalized oscillator",
+        "Quadratic Hamiltonian",
+        "Rational initial state and step"
+      ],
+      "invariants": [
+        "Quadratic energy",
+        "Unit determinant",
+        "Reversibility"
+      ],
+      "non_transfer": [
+        "Not the exact continuous trajectory for arbitrary step",
+        "Not a general exact energy-preserving method for nonquadratic Hamiltonians"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and exact computation",
+        "script": "examples/variational_certificates.py",
+        "test": "tests/test_variational.py",
+        "derivation": "docs/variational-certificates.md",
+        "inputs": {
+          "q": "1",
+          "p": "0",
+          "h": "1"
+        },
+        "expected": {
+          "next_state": [
+            "3/5",
+            "-4/5"
+          ],
+          "energy": "1/2",
+          "determinant": "1"
+        },
+        "scope": "245 state/step cases and five determinant checks; exact rational arithmetic."
+      }
+    },
+    {
+      "id": "lp-duality",
+      "title": "Optimization with independently checkable certificates",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Optimization",
+        "Computer science"
+      ],
+      "source_model": "Rational linear maximization",
+      "target_model": "Primal-dual witness verification",
+      "statement": "Feasible primal and dual witnesses with equal objectives certify optimality; a valid Farkas witness certifies infeasibility.",
+      "mapping": {
+        "primal constraints": "dual bounds",
+        "candidate optimum": "matching feasible objective values"
+      },
+      "premises": [
+        "Ax <= b and x >= 0",
+        "Dual A transpose y >= c and y >= 0",
+        "Exact rational coefficients"
+      ],
+      "invariants": [
+        "Weak duality",
+        "Matching bounds prove optimality",
+        "Farkas contradiction for valid infeasibility witness"
+      ],
+      "non_transfer": [
+        "Not a general LP solver or complexity result",
+        "Not an integer optimization certificate",
+        "Failed witness does not establish the opposite claim"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and exact computation",
+        "script": "examples/variational_certificates.py",
+        "test": "tests/test_variational.py",
+        "derivation": "docs/variational-certificates.md",
+        "inputs": {
+          "A": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "c": [
+            3,
+            2
+          ],
+          "x": [
+            2,
+            2
+          ],
+          "y": [
+            2,
+            1
+          ]
+        },
+        "expected": {
+          "optimum": "10",
+          "certified_optimal": "true"
+        },
+        "scope": "82 valid optimum certificates, 243 altered controls, 12 infeasibility witnesses and 24 negative controls."
+      }
+    },
+    {
+      "id": "entropy-mixing",
+      "title": "Entropy under reversible relabeling and mixing",
+      "status": "finite_computation_example",
+      "domains": [
+        "Mathematics",
+        "Information theory",
+        "Statistical physics"
+      ],
+      "source_model": "Discrete empirical probability distribution",
+      "target_model": "Integer count comparison",
+      "statement": "At fixed total count, exact integer products determine entropy ordering; permutation preserves entropy and equalizing unequal counts increases it.",
+      "mapping": {
+        "probability": "integer count divided by total",
+        "entropy ordering": "reverse ordering of integer products"
+      },
+      "premises": [
+        "Nonnegative integer counts",
+        "Positive equal total count",
+        "Probabilities represented by normalized counts"
+      ],
+      "invariants": [
+        "Entropy under permutation",
+        "Nondecreasing entropy under integer pair averaging"
+      ],
+      "non_transfer": [
+        "No general efficient entropy algorithm claimed",
+        "Does not identify Shannon and thermodynamic entropy",
+        "Mixing need not be reversible"
+      ],
+      "evidence": {
+        "kind": "Original elementary derivation and exact computation",
+        "script": "examples/variational_certificates.py",
+        "test": "tests/test_variational.py",
+        "derivation": "docs/variational-certificates.md",
+        "inputs": {
+          "before": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "expected": {
+          "entropy_comparison": 1,
+          "before_bits": "0",
+          "after_bits": "2"
+        },
+        "scope": "124 count triples with all six permutations and 192 admissible pair-averaging cases."
+      }
     }
   ]
 }

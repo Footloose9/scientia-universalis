@@ -39,3 +39,7 @@ Regenerate the public reference catalogue with python tools/build_openai_catalog
 ## Structural invariants (v0.3)
 
 Four new reproducible cross-domain examples cover Fourier transforms, graph relabeling, bilinear coordinate invariance, and joint information. See [derivations and limitations](docs/structural-invariants.md). All use exact finite arithmetic, not empirical proof or validation of OpenAI research claims.
+
+## Variational principles and certificates (v0.4)
+
+Four new connections cover quadratic variational minima, reversible Hamiltonian integration, exact primal-dual and infeasibility certificates, and discrete entropy ordering. See [derivations and scope](docs/variational-certificates.md). These are exact elementary examples, not verification of advanced upstream research claims.
