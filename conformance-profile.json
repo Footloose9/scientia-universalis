@@ -1,0 +1,70 @@
+{
+  "schema_version": "agent-conformance-lab.repository-conformance-profile.v1",
+  "repository": {
+    "full_name": "Footloose9/scientia-universalis",
+    "default_branch": "main",
+    "visibility": "public",
+    "role": "scientific evidence and knowledge-atlas track",
+    "publication_status": "proposed",
+    "canonicality": "public-research"
+  },
+  "lineage": {
+    "kind": "original",
+    "upstream_refs": [],
+    "local_changes_summary": "Profile added without changing domain behavior; existing repository declarations remain authoritative for domain-specific scope.",
+    "reviewed_commit": "5a498ae6d682b8d19529f1c59fbdd0f037f06c17"
+  },
+  "license": {
+    "spdx_expression": "Apache-2.0",
+    "license_file": "LICENSE",
+    "reuse_status": "declared-unverified",
+    "notes": "This field records only the review performed for this profile; it is not a legal determination."
+  },
+  "boundary": {
+    "public_artifacts": [
+      "source code",
+      "public documentation",
+      "sanitized fixtures and reports where declared"
+    ],
+    "excluded_material": [
+      "credentials",
+      "private prompts",
+      "private conversations",
+      "wallet material",
+      "unrestricted endpoints",
+      "unreviewed raw traces"
+    ],
+    "private_dependency": false,
+    "side_effect_policy": "manual-opt-in"
+  },
+  "interfaces": [
+    {
+      "name": "scientific source catalogue",
+      "kind": "dataset",
+      "evidence_status": "observed",
+      "notes": "Source revisions, assumptions, units, uncertainty, and evidence remain explicit."
+    }
+  ],
+  "evidence": {
+    "classes": [
+      "observed",
+      "reproduced",
+      "derived",
+      "proposed",
+      "unknown"
+    ],
+    "test_commands": [],
+    "last_reviewed_commit": "5a498ae6d682b8d19529f1c59fbdd0f037f06c17",
+    "limitations": [
+      "The atlas is not exhaustive and does not imply endorsement.",
+      "Scientific claims remain bounded by source, method, uncertainty, and revision."
+    ]
+  },
+  "governance": {
+    "security_policy": "SECURITY.md",
+    "contributing": "CONTRIBUTING.md",
+    "citation": "CITATION.cff",
+    "codeowners": ".github/CODEOWNERS",
+    "integrity_review": "not-reviewed"
+  }
+}
