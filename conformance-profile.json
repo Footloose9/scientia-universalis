@@ -53,7 +53,10 @@
       "proposed",
       "unknown"
     ],
-    "test_commands": [],
+    "test_commands": [
+      "python3 -B -m unittest discover -s tests -v",
+      "node --check docs/atlas.js"
+    ],
     "last_reviewed_commit": "c1ca32c9b66a12b042770a3e3918eb3777c22fbb",
     "limitations": [
       "The atlas is not exhaustive and does not imply endorsement.",
