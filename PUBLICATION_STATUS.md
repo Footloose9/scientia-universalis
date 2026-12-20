@@ -16,7 +16,10 @@ This repository retains its existing domain-specific documentation. The machine-
 
 - Evidence classes: observed, reproduced, derived, proposed, unknown
 - Reproducible commands:
-  - Not established in this profile; see repository documentation.
+  - `python3 -B -m unittest discover -s tests -v`
+  - `node --check docs/atlas.js`
+
+These commands are the actual read-only CI steps from `.github/workflows/validate.yml` at `eb1df9f59c5a441a69986f301d4c0a8b0a55a06e`, whose Validate atlas workflow succeeded. This is a workflow observation, not a scientific claim validation or a replacement for the earlier domain review.
 
 ## Public/private boundary
 
