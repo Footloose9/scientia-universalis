@@ -12,7 +12,7 @@
     "kind": "original",
     "upstream_refs": [],
     "local_changes_summary": "Profile added without changing domain behavior; existing repository declarations remain authoritative for domain-specific scope.",
-    "reviewed_commit": "5a498ae6d682b8d19529f1c59fbdd0f037f06c17"
+    "reviewed_commit": "c1ca32c9b66a12b042770a3e3918eb3777c22fbb"
   },
   "license": {
     "spdx_expression": "Apache-2.0",
@@ -54,17 +54,17 @@
       "unknown"
     ],
     "test_commands": [],
-    "last_reviewed_commit": "5a498ae6d682b8d19529f1c59fbdd0f037f06c17",
+    "last_reviewed_commit": "c1ca32c9b66a12b042770a3e3918eb3777c22fbb",
     "limitations": [
       "The atlas is not exhaustive and does not imply endorsement.",
       "Scientific claims remain bounded by source, method, uncertainty, and revision."
     ]
   },
   "governance": {
-    "security_policy": "SECURITY.md",
+    "security_policy": null,
     "contributing": "CONTRIBUTING.md",
-    "citation": "CITATION.cff",
-    "codeowners": ".github/CODEOWNERS",
+    "citation": null,
+    "codeowners": null,
     "integrity_review": "not-reviewed"
   }
 }
