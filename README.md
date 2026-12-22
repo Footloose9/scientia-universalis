@@ -47,3 +47,8 @@ Four new connections cover quadratic variational minima, reversible Hamiltonian 
 ## Composed scientific relationships (v0.5)
 
 Four new records connect prior examples through exact spectral diffusion, entropy of conserved mass, coordinate-transformed Hamiltonian evolution and transported optimization certificates. See [derivations and boundaries](docs/composed-transfers.md). Dependency references describe the supporting atlas records; they are not a general formal proof graph. The examples explicitly show where invariants fail to transfer.
+
+
+## Bounded graph structural profiles (v0.6)
+
+The [bounded graph structural profile](docs/graph-profiles.md) example adds exact screening invariants and a small-graph canonical code for distinguishing relabeling from genuinely different topology. It rejects unsupported graph forms and keeps profile agreement separate from proof of isomorphism. The canonical operation is factorial and limited to eight nodes by default.
