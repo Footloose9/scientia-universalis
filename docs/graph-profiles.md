@@ -15,7 +15,7 @@ The graph profile reports:
 
 These are useful screening invariants. Equal profiles do not prove graph isomorphism, because non-isomorphic graphs can share those values.
 
-The canonical code is a separate bounded operation. It enumerates every node relabeling and chooses the lexicographically smallest adjacency bit string. For graphs within the default eight-node limit, equal canonical codes are an exact isomorphism test for the validated graph representation.
+The canonical code is a separate bounded operation. It enumerates every node relabeling and chooses the lexicographically smallest adjacency bit string, paired with the node count so edgeless graphs of different sizes remain distinct. For graphs within the default eight-node limit, equal canonical codes are an exact isomorphism test for the validated graph representation.
 
 ## Boundaries
 
