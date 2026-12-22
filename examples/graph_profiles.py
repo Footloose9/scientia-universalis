@@ -152,7 +152,12 @@ def canonical_code(node_count, edges, max_nodes=8):
         code = _edge_code(node_count, relabeled)
         if best is None or code < best:
             best = code
-    # Include the node count because an empty edge code is valid for both\n    # zero-node and one-node graphs.\n    return (node_count, best)\n\n\ndef isomorphic_simple_graph(
+    # Include the node count because an empty edge code is valid for both
+    # zero-node and one-node graphs.
+    return (node_count, best)
+
+
+def isomorphic_simple_graph(
     left_node_count,
     left_edges,
     right_node_count,
