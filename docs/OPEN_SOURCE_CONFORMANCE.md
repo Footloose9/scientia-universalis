@@ -42,6 +42,8 @@ Each imported or linked material should identify, where available:
 
 The project should federate external libraries rather than silently republish them. Linked materials retain their own rights and attribution requirements.
 
+See the [2026-12-21 source catalogue metadata revalidation](SOURCE_CATALOG_REVALIDATION_20261221.md) for exact pin checks, unresolved classifiers and reference-only boundaries.
+
 ## Reproducible computation
 
 A reproducible example should declare:
