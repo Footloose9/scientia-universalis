@@ -64,7 +64,7 @@
     ]
   },
   "governance": {
-    "security_policy": null,
+    "security_policy": "SECURITY.md",
     "contributing": "CONTRIBUTING.md",
     "citation": null,
     "codeowners": null,
