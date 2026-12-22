@@ -49,6 +49,12 @@ class GraphProfileTests(unittest.TestCase):
         cycle = [(0, 1), (1, 2), (2, 3), (3, 0)]
         self.assertFalse(isomorphic_simple_graph(4, path, 4, cycle))
 
+    def test_canonical_code_preserves_zero_and_one_node_graphs(self):
+        self.assertNotEqual(canonical_code(0, []), canonical_code(1, []))
+        self.assertTrue(isomorphic_simple_graph(0, [], 0, []))
+        self.assertTrue(isomorphic_simple_graph(1, [], 1, []))
+        self.assertFalse(isomorphic_simple_graph(0, [], 1, []))
+
     def test_bounded_operation_rejects_large_graphs(self):
         with self.assertRaises(ValueError):
             canonical_code(4, [(0, 1)], max_nodes=3)
