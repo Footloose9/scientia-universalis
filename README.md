@@ -52,3 +52,7 @@ Four new records connect prior examples through exact spectral diffusion, entrop
 ## Bounded graph structural profiles (v0.6)
 
 The [bounded graph structural profile](docs/graph-profiles.md) example adds exact screening invariants and a small-graph canonical code for distinguishing relabeling from genuinely different topology. It rejects unsupported graph forms and keeps profile agreement separate from proof of isomorphism. The canonical operation is factorial and limited to eight nodes by default.
+
+## Bounded graph symmetries (v0.7)
+
+The graph capability now includes a bounded exact automorphism count: a reproducible measure of how many node relabelings preserve a finite graph's edge set. It remains factorial, deliberately small-graph only, and separate from claims of graph identity or hidden-topology inference.
