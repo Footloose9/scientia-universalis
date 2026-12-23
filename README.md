@@ -48,10 +48,13 @@ Four new connections cover quadratic variational minima, reversible Hamiltonian 
 
 Four new records connect prior examples through exact spectral diffusion, entropy of conserved mass, coordinate-transformed Hamiltonian evolution and transported optimization certificates. See [derivations and boundaries](docs/composed-transfers.md). Dependency references describe the supporting atlas records; they are not a general formal proof graph. The examples explicitly show where invariants fail to transfer.
 
-
 ## Bounded graph structural profiles (v0.6)
 
 The [bounded graph structural profile](docs/graph-profiles.md) example adds exact screening invariants and a small-graph canonical code for distinguishing relabeling from genuinely different topology. It rejects unsupported graph forms and keeps profile agreement separate from proof of isomorphism. The canonical operation is factorial and limited to eight nodes by default.
+
+## Bounded partial-graph completion (v0.7)
+
+The [bounded graph completion](docs/graph-inference.md) example enumerates every simple-graph completion consistent with required and forbidden edges within explicit node and candidate limits. It reports whether the observations leave one completion or preserve multiple candidates. Ambiguity is retained; the operation does not infer that an unobserved edge exists.
 
 ## Bounded graph symmetries (v0.7)
 
