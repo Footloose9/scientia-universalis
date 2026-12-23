@@ -17,6 +17,8 @@ These are useful screening invariants. Equal profiles do not prove graph isomorp
 
 The canonical code is a separate bounded operation. It enumerates every node relabeling and chooses the lexicographically smallest adjacency bit string, paired with the node count so edgeless graphs of different sizes remain distinct. For graphs within the default eight-node limit, equal canonical codes are an exact isomorphism test for the validated graph representation.
 
+The bounded permutation space can also count automorphisms: relabelings that preserve the exact edge set. This gives a reproducible symmetry measure (for example, a four-node path has two automorphisms and a four-node cycle has eight) without treating symmetry as a proof of identity. It uses the same factorial limit as canonicalization and is therefore a small-graph reference computation.
+
 ## Boundaries
 
 The implementation accepts only finite simple undirected graphs:
