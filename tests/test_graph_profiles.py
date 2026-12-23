@@ -1,6 +1,7 @@
 import unittest
 
 from examples.graph_profiles import (
+    automorphism_count,
     canonical_code,
     graph_profile,
     isomorphic_simple_graph,
@@ -48,6 +49,15 @@ class GraphProfileTests(unittest.TestCase):
         path = [(0, 1), (1, 2), (2, 3)]
         cycle = [(0, 1), (1, 2), (2, 3), (3, 0)]
         self.assertFalse(isomorphic_simple_graph(4, path, 4, cycle))
+
+    def test_bounded_automorphism_count_measures_symmetry(self):
+        path = [(0, 1), (1, 2), (2, 3)]
+        cycle = [(0, 1), (1, 2), (2, 3), (3, 0)]
+        self.assertEqual(automorphism_count(4, path), 2)
+        self.assertEqual(automorphism_count(4, cycle), 8)
+        self.assertEqual(automorphism_count(4, []), 24)
+        with self.assertRaises(ValueError):
+            automorphism_count(4, [(0, 1)], max_nodes=3)
 
     def test_canonical_code_preserves_zero_and_one_node_graphs(self):
         self.assertNotEqual(canonical_code(0, []), canonical_code(1, []))

@@ -123,6 +123,17 @@ def _edge_code(node_count, edges):
     )
 
 
+def _relabeled_edges(edges, permutation):
+    return tuple(
+        sorted(
+            (
+                min(permutation[i], permutation[j]),
+                max(permutation[i], permutation[j]),
+            )
+            for i, j in edges
+        )
+    )
+
 def canonical_code(node_count, edges, max_nodes=8):
     """Return an exact bounded canonical code under all node relabelings.
 
@@ -140,21 +151,36 @@ def canonical_code(node_count, edges, max_nodes=8):
     normalized = normalize_simple_graph(node_count, edges)
     best = None
     for permutation in permutations(range(node_count)):
-        relabeled = tuple(
-            sorted(
-                (
-                    min(permutation[i], permutation[j]),
-                    max(permutation[i], permutation[j]),
-                )
-                for i, j in normalized
-            )
-        )
+        relabeled = _relabeled_edges(normalized, permutation)
         code = _edge_code(node_count, relabeled)
         if best is None or code < best:
             best = code
     # Include the node count because an empty edge code is valid for both
     # zero-node and one-node graphs.
     return (node_count, best)
+
+
+def automorphism_count(node_count, edges, max_nodes=8):
+    """Count bounded node relabelings that preserve the exact edge set.
+
+    This is the order of the graph's automorphism group for the validated
+    representation. The factorial search is intentionally bounded and is a
+    symmetry measure, not a substitute for a general graph library.
+    """
+    _validate_node_count(node_count)
+    if (
+        isinstance(max_nodes, bool)
+        or not isinstance(max_nodes, int)
+        or max_nodes < 0
+        or node_count > max_nodes
+    ):
+        raise ValueError("graph exceeds the bounded automorphism limit")
+    normalized = normalize_simple_graph(node_count, edges)
+    count = 0
+    for permutation in permutations(range(node_count)):
+        if _relabeled_edges(normalized, permutation) == normalized:
+            count += 1
+    return count
 
 
 def isomorphic_simple_graph(
