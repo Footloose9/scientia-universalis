@@ -5,8 +5,10 @@
     "default_branch": "main",
     "visibility": "public",
     "role": "scientific evidence and knowledge-atlas track",
-    "publication_status": "proposed",
-    "canonicality": "public-research"
+    "publication_status": "implemented",
+    "canonicality": "public-research",
+    "local_changes_summary": "Repository-specific evidence-led conformance declaration adopted; domain behavior unchanged.",
+    "reviewed_commit": "37001356bdca8aab783efe60b36b0d1a507562d6"
   },
   "lineage": {
     "kind": "original",
@@ -24,7 +26,8 @@
     "public_artifacts": [
       "source code",
       "public documentation",
-      "sanitized fixtures and reports where declared"
+      "sanitized fixtures and reports where declared",
+      "public governance declarations"
     ],
     "excluded_material": [
       "credentials",
@@ -43,6 +46,13 @@
       "kind": "dataset",
       "evidence_status": "observed",
       "notes": "Source revisions, assumptions, units, uncertainty, and evidence remain explicit."
+    },
+    {
+      "name": "open-source conformance declaration",
+      "kind": "governance",
+      "version_or_revision": "docs/OPEN_SOURCE_CONFORMANCE.md@37001356bdca8aab783efe60b36b0d1a507562d6",
+      "evidence_status": "observed",
+      "notes": "Adopts the agnostic evidence-led standard from Agent Conformance Lab at reviewed commit 51ec164ce1cbae8d959a0d392da39cf125139c46; this is a repository declaration, not certification."
     }
   ],
   "evidence": {
@@ -57,10 +67,11 @@
       "python3 -B -m unittest discover -s tests -v",
       "node --check docs/atlas.js"
     ],
-    "last_reviewed_commit": "c1ca32c9b66a12b042770a3e3918eb3777c22fbb",
+    "last_reviewed_commit": "37001356bdca8aab783efe60b36b0d1a507562d6",
     "limitations": [
       "The atlas is not exhaustive and does not imply endorsement.",
-      "Scientific claims remain bounded by source, method, uncertainty, and revision."
+      "Scientific claims remain bounded by source, method, uncertainty, and revision.",
+      "Adoption is declared in docs/OPEN_SOURCE_CONFORMANCE.md; independent external conformance review remains not performed."
     ]
   },
   "governance": {
