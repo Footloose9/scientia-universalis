@@ -6,15 +6,13 @@
     "visibility": "public",
     "role": "scientific evidence and knowledge-atlas track",
     "publication_status": "implemented",
-    "canonicality": "public-research",
-    "local_changes_summary": "Repository-specific evidence-led conformance declaration adopted; domain behavior unchanged.",
-    "reviewed_commit": "37001356bdca8aab783efe60b36b0d1a507562d6"
+    "canonicality": "public-research"
   },
   "lineage": {
     "kind": "original",
     "upstream_refs": [],
-    "local_changes_summary": "Profile added without changing domain behavior; existing repository declarations remain authoritative for domain-specific scope.",
-    "reviewed_commit": "c1ca32c9b66a12b042770a3e3918eb3777c22fbb"
+    "local_changes_summary": "Repository-specific evidence-led conformance declaration adopted; domain behavior unchanged.",
+    "reviewed_commit": "37001356bdca8aab783efe60b36b0d1a507562d6"
   },
   "license": {
     "spdx_expression": "Apache-2.0",
@@ -49,7 +47,7 @@
     },
     {
       "name": "open-source conformance declaration",
-      "kind": "governance",
+      "kind": "other",
       "version_or_revision": "docs/OPEN_SOURCE_CONFORMANCE.md@37001356bdca8aab783efe60b36b0d1a507562d6",
       "evidence_status": "observed",
       "notes": "Adopts the agnostic evidence-led standard from Agent Conformance Lab at reviewed commit 51ec164ce1cbae8d959a0d392da39cf125139c46; this is a repository declaration, not certification."
