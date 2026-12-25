@@ -33,6 +33,26 @@ class ReasoningStore:
                     return {**result,"query_key":key,"reused":True}
             except (ValueError,TypeError,KeyError):
                 pass
+        # Reuse witnesses under weaker premises and contradictions under stronger premises.
+        def edges(xs):
+            return {tuple(e) for e in xs}
+        for old_key,old_packet,old_result in self.db.execute("SELECT key,packet,result FROM results"):
+            try:
+                q=json.loads(old_packet)
+                candidate=json.loads(old_result)
+                if q["n"]!=n or q["semantics"]!=p["semantics"]:
+                    continue
+                weaker=edges(r)<=edges(q["required"]) and edges(f)<=edges(q["forbidden"]) and set(a)<=set(q["assumptions"])
+                stronger=edges(r)>=edges(q["required"]) and edges(f)>=edges(q["forbidden"]) and set(a)>=set(q["assumptions"])
+                if not ((candidate["status"]=="sat" and weaker) or (candidate["status"]=="unsat" and stronger)):
+                    continue
+                if verify(n,r,f,a,candidate):
+                    result={**candidate,"inherited_from":old_key}
+                    with self.db:
+                        self.db.execute("INSERT OR REPLACE INTO results VALUES (?,?,?)",(key,json.dumps(p),json.dumps(result)))
+                    return {**result,"query_key":key,"reused":True}
+            except (ValueError,TypeError,KeyError):
+                continue
         result=registry.query(n,r,f,assumptions=a)
         if result["status"] in {"sat","unsat"} and verify(n,r,f,a,result):
             with self.db:
