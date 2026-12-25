@@ -55,7 +55,13 @@ class ReasoningStore:
             except (ValueError,TypeError,KeyError):
                 continue
         result=registry.query(n,r,f,assumptions=a)
-        if result["status"] in {"sat","unsat"} and verify(n,r,f,a,result):
+        if result["status"] in {"sat","unsat"}:
+            try:
+                accepted=verify(n,r,f,a,result)
+            except (ValueError,TypeError,KeyError,IndexError):
+                accepted=False
+            if not accepted:
+                return {"status":"unknown","reason":"independent verification rejected result","query_key":key,"reused":False}
             with self.db:
                 self.db.execute("INSERT OR REPLACE INTO results VALUES (?,?,?)",
                                 (key,json.dumps(p),json.dumps(result)))
