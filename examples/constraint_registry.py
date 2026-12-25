@@ -32,15 +32,16 @@ class Registry:
             if not active<=solver.constraints:
                 continue
             start=perf_counter_ns()
-            result=solver.solve(n,r,f,active)
+            try:
+                result=solver.solve(n,r,f,active)
+                status=result.get("status") if isinstance(result,dict) else None
+                accepted=status in {"sat","unsat"} and verify(n,r,f,active,result)
+            except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+                accepted=False
             elapsed=perf_counter_ns()-start
             if not self.telemetry:
                 self.metrics.setdefault(solver.name,[]).append(elapsed)
-            status=result.get("status")
-            if status not in {"sat","unsat","unknown"}:
-                raise ValueError("invalid solver status")
             attempts.append(solver.name)
-            accepted=status!="unknown" and solver.verifier is not None and solver.verifier(n,r,f,active,result)
             if self.telemetry:
                 self.telemetry.record(key,solver.name,accepted,perf_counter_ns()-start)
             if accepted:
