@@ -1,0 +1,34 @@
+{
+  "schema_version": "scientia-universalis.structural-challenge.v1",
+  "challenge_id": "scientia.graph-completion.federated-r002",
+  "challenge_revision": "r2",
+  "title": "Bounded partial-graph completion with unique closure",
+  "purpose": "A deterministic structural-reconstruction workload that tests exact closure when every possible edge is constrained.",
+  "semantics": {
+    "node_count": 4,
+    "required_edges": [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]],
+    "forbidden_edges": [[2, 3]],
+    "unknown_edges": "None; every simple undirected edge is explicitly required or forbidden.",
+    "expected_status": "unique",
+    "expected_candidate_count": 1,
+    "unsupported_claims": [
+      "Do not claim that this finite challenge proves a general topology theorem.",
+      "Do not add edges outside the declared node universe.",
+      "Do not treat structural closure as evidence about an unobserved real-world system."
+    ]
+  },
+  "limits": {
+    "max_nodes": 6,
+    "max_candidates": 1024
+  },
+  "source_basis": {
+    "repository": "Footloose9/scientia-universalis",
+    "implementation": "examples/graph_inference.py",
+    "documentation": "docs/graph-inference.md",
+    "relationship": "The challenge uses the repository's published bounded-completion semantics; the federated evaluator independently recomputes the candidate set."
+  },
+  "publication": {
+    "rights": "Repository-owned challenge text; no third-party result data redistributed.",
+    "status": "public"
+  }
+}
