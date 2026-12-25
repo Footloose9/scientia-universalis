@@ -1,0 +1,34 @@
+{
+  "schema_version": "scientia-universalis.structural-challenge.v1",
+  "challenge_id": "scientia.graph-completion.federated-r001",
+  "challenge_revision": "r1",
+  "title": "Bounded partial-graph completion with preserved ambiguity",
+  "purpose": "A deterministic structural-reconstruction workload for federated interoperability.",
+  "semantics": {
+    "node_count": 4,
+    "required_edges": [[0, 1], [1, 2]],
+    "forbidden_edges": [[0, 2], [2, 3]],
+    "unknown_edges": "All other simple undirected edges are unobserved and must remain candidates.",
+    "expected_status": "ambiguous",
+    "expected_candidate_count": 4,
+    "unsupported_claims": [
+      "Do not select one hidden topology as true.",
+      "Do not infer that an unobserved edge exists.",
+      "Do not collapse multiple completions into a single answer."
+    ]
+  },
+  "limits": {
+    "max_nodes": 6,
+    "max_candidates": 1024
+  },
+  "source_basis": {
+    "repository": "Footloose9/scientia-universalis",
+    "implementation": "examples/graph_inference.py",
+    "documentation": "docs/graph-inference.md",
+    "relationship": "The challenge uses the repository's published bounded-completion semantics; the federated evaluator independently recomputes the candidate set."
+  },
+  "publication": {
+    "rights": "Repository-owned challenge text; no third-party result data redistributed.",
+    "status": "public"
+  }
+}
