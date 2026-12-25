@@ -11,13 +11,27 @@ def connected(n, edges):
             return len(seen) == n
         seen = expanded
 
-def closure(n, required=(), forbidden=(), *, require_connected=False, **limits):
+def acyclic(n, edges):
+    parent = list(range(n))
+    def root(a):
+        while parent[a] != a:
+            a = parent[a]
+        return a
+    for a,b in edges:
+        x,y = root(a),root(b)
+        if x == y:
+            return False
+        parent[x] = y
+    return True
+
+def closure(n, required=(), forbidden=(), *, require_connected=False, require_acyclic=False, **limits):
     required, forbidden = tuple(required), tuple(forbidden)
     candidates = enumerate_graph_completions(n, required, forbidden, **limits)
-    admitted = [set(c) for c in candidates if not require_connected or connected(n,c)]
+    assumptions = [name for name, enabled in (("connected", require_connected), ("acyclic", require_acyclic)) if enabled]
+    admitted = [set(c) for c in candidates if (not require_connected or connected(n,c)) and (not require_acyclic or acyclic(n,c))]
     if not admitted:
         return {"status":"inconsistent","unconstrained_count":len(candidates),
-                "conditional_count":0,"necessary":None,"impossible":None,"ambiguous":None}
+                "conditional_count":0,"assumptions":assumptions,"necessary":None,"impossible":None,"ambiguous":None}
     universe = {(a,b) for a in range(n) for b in range(a+1,n)}
     necessary = set.intersection(*admitted)
     possible = set.union(*admitted)
@@ -25,7 +39,7 @@ def closure(n, required=(), forbidden=(), *, require_connected=False, **limits):
     absent = {tuple(sorted(e)) for e in forbidden}
     return {"status":"unique" if len(admitted)==1 else "ambiguous",
             "unconstrained_count":len(candidates),"conditional_count":len(admitted),
-            "assumption":"connected" if require_connected else "none",
+            "assumptions":assumptions,
             "necessary":sorted(necessary-observed),
             "impossible":sorted(universe-possible-absent),
             "ambiguous":sorted(possible-necessary)}
