@@ -1,6 +1,7 @@
 """Integrated graph reasoning lifecycle with persistent verified query reuse."""
 from .constraint_registry import default_registry,classify
 from .reasoning_store import ReasoningStore
+from .solver_telemetry import Telemetry
 from .contradiction_diagnosis import diagnose
 from .consistency_recovery import recover
 
@@ -8,6 +9,7 @@ class Engine:
     def __init__(self,path,registry=None):
         self.registry=registry if registry is not None else default_registry()
         self.store=ReasoningStore(path)
+        self.registry.telemetry=Telemetry(self.store.db)
     def close(self):
         self.store.close()
     def query(self,n,required=(),forbidden=(),*,assumptions=()):
