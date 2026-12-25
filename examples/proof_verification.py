@@ -1,5 +1,4 @@
 """Independent traversal-based verification, without invoking the solver."""
-from itertools import combinations
 from .graph_profiles import normalize_simple_graph
 
 def components(n,edges):
@@ -19,6 +18,19 @@ def components(n,edges):
                     stack.append(v)
     return count
 
+def allowed_connected(n,forbidden):
+    """Traverse the implicit complement graph without materializing its edges."""
+    if not n:
+        return False
+    unseen=set(range(1,n))
+    stack=[0]
+    while stack and unseen:
+        u=stack.pop()
+        reached={v for v in unseen if (min(u,v),max(u,v)) not in forbidden}
+        unseen.difference_update(reached)
+        stack.extend(reached)
+    return not unseen
+
 def verify(n,required,forbidden,active,result):
     if type(n) is not int or n<0 or not set(active)<={"connected","acyclic"}:
         return False
@@ -36,5 +48,5 @@ def verify(n,required,forbidden,active,result):
         if "acyclic" in active and len(r)>n-components(n,r):
             return True
         if "connected" in active:
-            return components(n,(e for e in combinations(range(n),2) if e not in f))!=1
+            return not allowed_connected(n,f)
     return False
