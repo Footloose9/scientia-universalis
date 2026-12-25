@@ -19,6 +19,7 @@ class ReasoningStore:
     def __init__(self,path):
         self.db=sqlite3.connect(path)
         self.db.execute("CREATE TABLE IF NOT EXISTS results (key TEXT PRIMARY KEY, packet TEXT NOT NULL, result TEXT NOT NULL)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS results_universe ON results(json_extract(packet, '$.semantics'), json_extract(packet, '$.n'), json_extract(result, '$.status'))")
         self.db.commit()
     def close(self):
         self.db.close()
@@ -36,7 +37,7 @@ class ReasoningStore:
         # Reuse witnesses under weaker premises and contradictions under stronger premises.
         def edges(xs):
             return {tuple(e) for e in xs}
-        for old_key,old_packet,old_result in self.db.execute("SELECT key,packet,result FROM results"):
+        for old_key,old_packet,old_result in self.db.execute("SELECT key,packet,result FROM results WHERE json_extract(packet, '$.semantics')=? AND json_extract(packet, '$.n')=? AND json_extract(result, '$.status') IN ('sat','unsat')",(p["semantics"],n)):
             try:
                 q=json.loads(old_packet)
                 candidate=json.loads(old_result)
@@ -54,7 +55,13 @@ class ReasoningStore:
             except (ValueError,TypeError,KeyError):
                 continue
         result=registry.query(n,r,f,assumptions=a)
-        if result["status"] in {"sat","unsat"} and verify(n,r,f,a,result):
+        if result["status"] in {"sat","unsat"}:
+            try:
+                accepted=verify(n,r,f,a,result)
+            except (ValueError,TypeError,KeyError,IndexError):
+                accepted=False
+            if not accepted:
+                return {"status":"unknown","reason":"independent verification rejected result","query_key":key,"reused":False}
             with self.db:
                 self.db.execute("INSERT OR REPLACE INTO results VALUES (?,?,?)",
                                 (key,json.dumps(p),json.dumps(result)))
