@@ -1,0 +1,58 @@
+{
+  "schema_version": "public-integrity.federation-capabilities.v1",
+  "repository": "Footloose9/scientia-universalis",
+  "default_branch": "main",
+  "role": "scientific evidence and knowledge-atlas track",
+  "side_effect_policy": "manual-opt-in",
+  "surfaces": [
+    {
+      "kind": "tests",
+      "path": "tests",
+      "visibility": "public"
+    },
+    {
+      "kind": "documentation",
+      "path": "docs",
+      "visibility": "public"
+    },
+    {
+      "kind": "examples",
+      "path": "examples",
+      "visibility": "public"
+    },
+    {
+      "kind": "research",
+      "path": "research",
+      "visibility": "public"
+    },
+    {
+      "kind": "tools",
+      "path": "tools",
+      "visibility": "public"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "scientia-tests",
+      "kind": "native-ci",
+      "path": "tests",
+      "command": "python3 -B -m unittest discover -s tests -v",
+      "runtime": "python3",
+      "side_effects": "local-output-only"
+    },
+    {
+      "id": "scientia-atlas-syntax",
+      "kind": "native-ci",
+      "path": "docs/atlas.js",
+      "command": "node --check docs/atlas.js",
+      "runtime": "node",
+      "side_effects": "none"
+    }
+  ],
+  "dogfood": {
+    "mode": "contract-first",
+    "fixture_policy": "central-synthetic-fixtures",
+    "consumer_selection": "central-federation-manifest",
+    "promotion": "never-implicit"
+  }
+}
