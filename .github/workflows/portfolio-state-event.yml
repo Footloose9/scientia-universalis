@@ -23,16 +23,5 @@ jobs:
           name: portfolio-state-event
           path: portfolio-state-event.json
           if-no-files-found: error
-      - name: Transmit revision-bound event
-        env:
-          GH_TOKEN: ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::notice::Direct dispatch unavailable; event retained for central recovery"
-            exit 0
-          fi
-          source="${GITHUB_REPOSITORY#*/}"
-          revision=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)
-          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
-          jq -n --arg source "$source" --arg revision "$revision" '{ref:"main",inputs:{repository:$source,revision:$revision}}' |
-            gh api --method POST repos/Footloose9/agent-conformance-lab/actions/workflows/portfolio-app-dispatch.yml/dispatches --input -
+      # Public Integrity owns cross-repository dispatch centrally.
+      # This workflow retains the destination-local event for central reconciliation.
