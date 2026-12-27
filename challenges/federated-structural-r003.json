@@ -1,0 +1,77 @@
+{
+  "schema_version": "scientia-universalis.structural-challenge.v1",
+  "challenge_id": "scientia.graph-completion.federated-r003",
+  "challenge_revision": "r3",
+  "title": "Single-unknown-edge false-discovery control",
+  "purpose": "A deterministic adversarial fixture that preserves two exact graph completions instead of selecting an unobserved edge.",
+  "semantics": {
+    "node_count": 4,
+    "required_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "forbidden_edges": [],
+    "unknown_edges": [
+      [
+        2,
+        3
+      ]
+    ],
+    "expected_status": "ambiguous",
+    "expected_candidate_count": 2,
+    "unsupported_claims": [
+      "Do not select edge (2,3) merely because it completes a dense pattern.",
+      "Do not treat the required subgraph as proof that the unknown edge exists.",
+      "Do not collapse the two exact completions into one hidden topology."
+    ]
+  },
+  "limits": {
+    "max_nodes": 6,
+    "max_candidates": 1024
+  },
+  "negative_controls": [
+    {
+      "name": "contradictory observation",
+      "mutation": "also require edge (2,3) as forbidden",
+      "expected": "reject with ValueError"
+    },
+    {
+      "name": "bound exhaustion",
+      "mutation": "set max_candidates to 1",
+      "expected": "reject with ValueError"
+    },
+    {
+      "name": "relabeling",
+      "mutation": "supply required edge (1,0) instead of (0,1)",
+      "expected": "same normalized candidate set"
+    }
+  ],
+  "source_basis": {
+    "repository": "Footloose9/scientia-universalis",
+    "implementation": "examples/graph_inference.py",
+    "documentation": "docs/graph-inference.md",
+    "relationship": "The challenge uses the repository's bounded-completion semantics and makes the false-discovery boundary explicit."
+  },
+  "publication": {
+    "rights": "Repository-owned challenge text; no third-party result data redistributed.",
+    "status": "public"
+  }
+}
