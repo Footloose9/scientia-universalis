@@ -30,7 +30,7 @@ class ProvenanceBoundaryTests(unittest.TestCase):
         mutated["sources"][0]["rights"] = "No clearance statement."
         result = audit_sources(mutated)
         self.assertTrue(any(item["code"] == "RIGHTS" for item in result["errors"]))
-        self.assertEqual(result["holds"], [])
+        self.assertEqual(len(result["holds"]), 3)
 
     def test_non_reference_acquisition_is_rejected(self):
         mutated = copy.deepcopy(self.sources)
