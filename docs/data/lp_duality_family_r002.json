@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.lp-duality.r002",
+  "source_connection": "lp-duality",
+  "purpose": "Exact rational primal-dual optimality and Farkas infeasibility certificates over a bounded diagonal and one-variable contradiction grid.",
+  "parent_ledgers": [
+    "docs/data/lp_duality_falsifiers.json"
+  ],
+  "parameterization": {
+    "dimensions": [
+      1,
+      2,
+      3
+    ],
+    "diagonal_coefficients": [
+      1,
+      2,
+      3
+    ],
+    "primal_levels": [
+      1,
+      2,
+      3
+    ],
+    "dual_levels": [
+      1,
+      2,
+      3
+    ],
+    "infeasible_upper_bounds": [
+      0,
+      1,
+      2
+    ],
+    "infeasible_lower_bounds": [
+      1,
+      2,
+      3
+    ],
+    "farkas_witness_scales": [
+      1,
+      2,
+      3
+    ],
+    "accepted_fixture_count": 99,
+    "factorization": "81 diagonal optimality certificates plus 18 one-variable Farkas contradiction certificates",
+    "premises": [
+      "rational linear programming with Ax <= b and x >= 0",
+      "the primal and dual witnesses are dimensionally matched",
+      "the diagonal primal and dual witnesses saturate corresponding constraints",
+      "Farkas controls use the same rational inequality system and nonnegative certificate"
+    ]
+  },
+  "accepted_families": [
+    {
+      "id": "LPD-R002-A01",
+      "fixture_count": 81,
+      "invariants": [
+        "the primal witness is feasible",
+        "the dual witness is feasible",
+        "the primal and dual objective values are exactly equal",
+        "the common value is certified optimal"
+      ],
+      "promotion": "accepted"
+    },
+    {
+      "id": "LPD-R002-A02",
+      "fixture_count": 18,
+      "invariants": [
+        "the nonnegative Farkas witness has A transpose y equal to zero",
+        "the Farkas witness has strictly negative b transpose y",
+        "the associated rational inequality system is infeasible"
+      ],
+      "promotion": "accepted"
+    }
+  ],
+  "boundary_controls": [
+    {
+      "id": "LPD-R002-N01",
+      "control_kind": "infeasible_primal_witness",
+      "parent_case_id": "LPD-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LPD-R002-N02",
+      "control_kind": "infeasible_dual_witness",
+      "parent_case_id": "LPD-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LPD-R002-N03",
+      "control_kind": "unequal_primal_dual_objectives",
+      "parent_case_id": "LPD-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LPD-R002-N04",
+      "control_kind": "integer_optimization_not_encoded",
+      "parent_case_id": "LPD-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
