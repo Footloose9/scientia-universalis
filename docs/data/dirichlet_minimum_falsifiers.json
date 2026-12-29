@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.dirichlet-minimum.falsifiers.r001",
+  "connection_id": "dirichlet-minimum",
+  "purpose": "Executable positive and premise-boundary controls for the finite strictly convex Dirichlet minimum.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded variational claim.",
+  "cases": [
+    {
+      "claim_id": "DM-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "positive_resistances_fixed_endpoints",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "2",
+        "r2": "3",
+        "perturbations": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "expected": {
+        "middle": "6",
+        "minimum_energy": "10",
+        "stationary_derivative": "0",
+        "strict_quadratic_coefficient": "5/12",
+        "energy_difference_for_perturbation_d": "(5/12)*d^2",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "DM-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "nonpositive_resistance",
+      "violated_premise": "Positive constant resistances",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "0",
+        "r2": "3"
+      },
+      "expected": {
+        "observed": "input_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "DM-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "variable_endpoints",
+      "violated_premise": "Fixed endpoints",
+      "inputs": {
+        "endpoint_candidates": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "10",
+            "6",
+            "0"
+          ]
+        ],
+        "r1": "2",
+        "r2": "3"
+      },
+      "expected": {
+        "observed": "zero_energy_is_attained_by_any_constant_triple",
+        "unique_fixed_boundary_problem": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "DM-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "nonconvex_quadratic",
+      "violated_premise": "Strictly convex quadratic functional",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "-2",
+        "r2": "3",
+        "note": "The stationary equation can exist, but the quadratic curvature is not positive."
+      },
+      "expected": {
+        "stationary_middle": "30",
+        "curvature_coefficient": "-1/12",
+        "perturbation_difference_for_d_1": "-1/12",
+        "stationary_point_is_minimum": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "DM-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "physical_power_factor_conflation",
+      "violated_premise": "The Dirichlet functional and physical dissipated power are distinct quantities with explicit conventions and units",
+      "inputs": {
+        "left": "10",
+        "middle": "6",
+        "right": "0",
+        "r1": "2",
+        "r2": "3",
+        "functional_factor": "1/2",
+        "unhalved_edge_sum": "20"
+      },
+      "expected": {
+        "dirichlet_functional": "10",
+        "unhalved_edge_sum": "20",
+        "factor_of_two_difference": true,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
