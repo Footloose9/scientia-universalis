@@ -33,7 +33,7 @@ class EntropyMixingFamilyR002Tests(unittest.TestCase):
     def test_manifest(self):
         self.assertEqual(self.family["family_id"], "scientia.entropy-mixing.r002")
         self.assertEqual(self.family["source_connection"], "entropy-mixing")
-        self.assertEqual(self.family["accepted_fixture_count"], 761)
+        self.assertEqual(self.family["parameterization"]["accepted_fixture_count"], 761)
         self.assertEqual(
             [row["fixture_count"] for row in self.family["parameterization"]["accepted_families"]],
             [209, 552],
