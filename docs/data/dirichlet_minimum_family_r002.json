@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.dirichlet-minimum.r002",
+  "source_connection": "dirichlet-minimum",
+  "purpose": "Exhaustive bounded rational checks of the strict fixed-boundary minimum for the two-edge positive-resistance Dirichlet functional.",
+  "parent_ledgers": [
+    "docs/data/dirichlet_minimum_falsifiers.json"
+  ],
+  "parameterization": {
+    "left_values": ["-2", "-1", "0", "1", "2"],
+    "right_values": ["-2", "-1", "0", "1", "2"],
+    "positive_resistance_values": ["1/2", "1", "2", "3"],
+    "accepted_fixture_count": 400,
+    "factorization": "5 left values × 5 right values × 4 r1 values × 4 r2 values",
+    "premises": [
+      "fixed endpoint values",
+      "positive constant resistances",
+      "strictly convex quadratic Dirichlet functional",
+      "exact rational arithmetic"
+    ]
+  },
+  "accepted_family": {
+    "id": "DM-R002-A01",
+    "fixture_count": 400,
+    "invariants": [
+      "the series balance solution is stationary",
+      "the strict quadratic coefficient is positive",
+      "every tested perturbation has nonnegative exact energy difference"
+    ],
+    "promotion": "accepted"
+  },
+  "boundary_controls": [
+    {
+      "id": "DM-R002-N01",
+      "control_kind": "nonpositive_resistance",
+      "parent_case_id": "DM-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DM-R002-N02",
+      "control_kind": "variable_endpoints",
+      "parent_case_id": "DM-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DM-R002-N03",
+      "control_kind": "nonconvex_quadratic",
+      "parent_case_id": "DM-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DM-R002-N04",
+      "control_kind": "physical_power_factor_conflation",
+      "parent_case_id": "DM-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
