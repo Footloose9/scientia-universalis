@@ -247,7 +247,11 @@
         "u_squared_norm": "5",
         "x_squared_norm": "13",
         "norm_preserved": false,
-        "promotion": "refused"
+        "promotion": "refused",
+        "x": [
+          3,
+          2
+        ]
       }
     }
   ]
