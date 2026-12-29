@@ -60,6 +60,8 @@ class ConnectionEvidenceContractTests(unittest.TestCase):
             self.assertTrue((ROOT / evidence["test"]).is_file(), record["id"])
             if "derivation" in evidence:
                 self.assertTrue((ROOT / evidence["derivation"]).is_file(), record["id"])
+            if "falsification_ledger" in evidence:
+                self.assertTrue((ROOT / evidence["falsification_ledger"]).is_file(), record["id"])
 
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
