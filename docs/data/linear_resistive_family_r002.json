@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.linear-resistive-network.r002",
+  "source_connection": "linear-resistive-network",
+  "purpose": "Exhaustive bounded rational checks of two-edge series balance, interpolation, and linear superposition.",
+  "parent_ledgers": [
+    "docs/data/linear_resistive_falsifiers.json"
+  ],
+  "parameterization": {
+    "endpoint_values": ["-3", "-2", "-1", "0", "1", "2", "3"],
+    "positive_resistance_values": ["1/3", "1/2", "1", "2", "3"],
+    "scaling_values": ["-2", "-1", "1", "2"],
+    "accepted_families": [
+      {
+        "id": "LRN-R002-A01",
+        "fixture_count": 1225,
+        "factorization": "7 left values × 7 right values × 5 r1 values × 5 r2 values",
+        "invariants": [
+          "the two edge flows are equal",
+          "the returned middle potential satisfies both edge laws",
+          "the middle potential lies between the fixed endpoints"
+        ]
+      },
+      {
+        "id": "LRN-R002-A02",
+        "fixture_count": 4900,
+        "factorization": "1225 base fixtures × 4 common endpoint scaling values",
+        "invariant": "common endpoint scaling scales flow and middle potential exactly"
+      }
+    ],
+    "accepted_fixture_count": 6125,
+    "premises": [
+      "linear time-independent edge laws",
+      "positive constant resistances",
+      "no source at the interior node",
+      "fixed endpoint potentials",
+      "exact rational arithmetic"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "LRN-R002-N01",
+      "control_kind": "nonpositive_resistance",
+      "parent_case_id": "LRN-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LRN-R002-N02",
+      "control_kind": "internal_injection",
+      "parent_case_id": "LRN-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LRN-R002-N03",
+      "control_kind": "nonlinear_resistance",
+      "parent_case_id": "LRN-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "LRN-R002-N04",
+      "control_kind": "unfixed_boundary",
+      "parent_case_id": "LRN-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
