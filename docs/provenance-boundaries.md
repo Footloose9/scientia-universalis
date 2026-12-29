@@ -21,3 +21,5 @@ The command emits a machine-readable JSON report. It is intentionally a local, s
 ## Federation boundary
 
 The audit's output is suitable as a negative-control input for other repositories: `valid`, `redistribution_ready`, structural errors and rights holds must remain separate fields. A downstream consumer must not promote `reference_only` or `NOASSERTION` records into imported source content without a separate rights and revision review.
+
+The command exits successfully when the catalogue is structurally valid, even when `redistribution_ready` is false because rights holds remain. A caller that requires cleared redistribution must inspect both fields and reject any non-empty `rights_holds` list.
