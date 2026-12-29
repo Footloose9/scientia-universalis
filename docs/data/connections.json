@@ -323,7 +323,8 @@
           ],
           "scalar": "-1"
         },
-        "scope": "All invertible ternary 2x2 basis matrices and ternary vector pairs for one fixed G."
+        "scope": "All invertible ternary 2x2 basis matrices and ternary vector pairs for one fixed G.",
+        "falsification_ledger": "docs/data/bilinear_coordinate_invariance_falsifiers.json"
       }
     },
     {
