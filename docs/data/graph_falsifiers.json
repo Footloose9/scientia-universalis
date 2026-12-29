@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia-graph-falsifiers-r001",
+  "status": "FINITE_COMPUTATION_FIXTURE",
+  "generated_on": "2026-12-29",
+  "rights_basis": "PUBLIC_ORIGINAL",
+  "source_boundary": "All graph data are invented finite fixtures. No external scientific source, private research, model output, or hidden-topology claim is included.",
+  "implementation_refs": {
+    "graph_profile": "examples/graph_profiles.py",
+    "graph_inference": "examples/graph_inference.py",
+    "test_revision": "8ca37e7802d973c1e587dda4695a8187c1872695"
+  },
+  "evidence_fields": [
+    "claim_id",
+    "evidence_class",
+    "method",
+    "inputs",
+    "expected",
+    "counter_evidence",
+    "limitations",
+    "review_status"
+  ],
+  "cases": [
+    {
+      "claim_id": "GF-R001-C01-profile-collision",
+      "evidence_class": "finite_computation",
+      "method": [
+        "graph_profile",
+        "canonical_code",
+        "isomorphic_simple_graph"
+      ],
+      "inputs": {
+        "node_count": 6,
+        "graph_a": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "graph_b": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "profile_equal": true,
+        "canonical_code_equal": false,
+        "isomorphic": false,
+        "profile": {
+          "degree_sequence": [
+            3,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "component_sizes": [
+            6
+          ],
+          "cycle_rank": 0,
+          "bipartite": true,
+          "triangle_count": 0
+        }
+      },
+      "counter_evidence": "Equal screening invariants are compatible with non-isomorphic graphs.",
+      "limitations": "This is a six-node finite counterexample, not a completeness result for arbitrary graph families.",
+      "review_status": "reproduced_by_exact_test"
+    },
+    {
+      "claim_id": "GF-R001-C02-partial-ambiguity",
+      "evidence_class": "finite_computation",
+      "method": [
+        "classify_partial_graph",
+        "enumerate_graph_completions"
+      ],
+      "inputs": {
+        "node_count": 3,
+        "required_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "forbidden_edges": []
+      },
+      "expected": {
+        "status": "ambiguous",
+        "candidate_count": 4,
+        "no_unobserved_edge_promoted": true
+      },
+      "counter_evidence": "One required edge leaves four bounded completions; selecting one would add unsupported topology.",
+      "limitations": "The candidate space is intentionally limited to simple undirected graphs within explicit bounds.",
+      "review_status": "reproduced_by_exact_test"
+    },
+    {
+      "claim_id": "GF-R001-C03-contradictory-observation",
+      "evidence_class": "finite_computation",
+      "method": [
+        "enumerate_graph_completions"
+      ],
+      "inputs": {
+        "node_count": 3,
+        "required_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "forbidden_edges": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "ValueError",
+        "reason": "an edge cannot be both required and forbidden"
+      },
+      "counter_evidence": "Contradictory observations must not be repaired by silently choosing one side.",
+      "limitations": "Error text is an implementation-level diagnostic; the scientific disposition is contradiction/hold.",
+      "review_status": "reproduced_by_exact_test"
+    },
+    {
+      "claim_id": "GF-R001-C04-completion-bound",
+      "evidence_class": "finite_computation",
+      "method": [
+        "enumerate_graph_completions"
+      ],
+      "inputs": {
+        "node_count": 4,
+        "required_edges": [],
+        "forbidden_edges": [],
+        "max_candidates": 8
+      },
+      "expected": {
+        "outcome": "ValueError",
+        "reason": "completion space exceeds max_candidates"
+      },
+      "counter_evidence": "Unbounded enumeration is not an acceptable substitute for evidence.",
+      "limitations": "The bound is an explicit computational safeguard, not a scientific conclusion about the graph.",
+      "review_status": "reproduced_by_exact_test"
+    }
+  ]
+}
