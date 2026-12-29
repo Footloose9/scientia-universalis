@@ -19,7 +19,7 @@
         "total_before": "4",
         "total_after": "4",
         "entropy_product_before": "256",
-        "entropy_product_after": "1",
+        "entropy_product_after": "4",
         "entropy_comparison": 1,
         "entropy_before_bits": "0",
         "entropy_after_bits": "3/2",
