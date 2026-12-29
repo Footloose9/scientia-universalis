@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.spectral-diffusion-energy.falsifiers.r001",
+  "connection_id": "spectral-diffusion-energy",
+  "purpose": "Executable positive and premise-boundary controls for four-cycle DFT diagonalization of diffusion.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded spectral-diffusion claim.",
+  "cases": [
+    {
+      "claim_id": "SDE-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "unit_cycle_admissible_spectral_step",
+      "inputs": {
+        "state": [
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        "h": "1/4"
+      },
+      "expected": {
+        "direct_state": [
+          "2",
+          "1",
+          "0",
+          "1"
+        ],
+        "spectral_state": [
+          "2",
+          "1",
+          "0",
+          "1"
+        ],
+        "direct_equals_spectral": true,
+        "total_before": "4",
+        "total_after": "4",
+        "energy_before": "16",
+        "energy_after": "2",
+        "energy_nonincreasing": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "SDE-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "inadmissible_step",
+      "violated_premise": "The explicit step must satisfy 0 <= h <= 1/2",
+      "inputs": {
+        "state": [
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        "h": "3/4"
+      },
+      "expected": {
+        "observed": "spectral_step_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "SDE-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "nonunit_edge_weights",
+      "violated_premise": "The diagonalization is for the unit-weight four-cycle",
+      "inputs": {
+        "state": [
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        "weighted_edges": [
+          [
+            0,
+            1,
+            "2"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ],
+          [
+            2,
+            3,
+            "2"
+          ],
+          [
+            3,
+            0,
+            "2"
+          ]
+        ],
+        "h": "1/4"
+      },
+      "expected": {
+        "direct_equals_unit_cycle_spectral": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "SDE-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "strict_decay_inference_at_boundary",
+      "violated_premise": "Nonincreasing energy does not imply strict decay at every admissible step",
+      "inputs": {
+        "state": [
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        "h": "1/2"
+      },
+      "expected": {
+        "energy_before": "8",
+        "energy_after": "8",
+        "energy_strictly_decreased": false,
+        "alternating_mode_sign_flipped": true,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "SDE-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "missing_inverse_dft_normalization",
+      "violated_premise": "The inverse DFT must include its factor of 1/4",
+      "inputs": {
+        "state": [
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        "h": "1/4",
+        "correct_spectral_state": [
+          "2",
+          "1",
+          "0",
+          "1"
+        ],
+        "incorrect_state_without_inverse_factor": [
+          "8",
+          "4",
+          "0",
+          "4"
+        ]
+      },
+      "expected": {
+        "incorrect_total": "16",
+        "direct_total": "4",
+        "direct_equals_incorrect": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
