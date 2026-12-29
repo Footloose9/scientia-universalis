@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.fourier-periodic-systems.falsifiers.r001",
+  "connection_id": "fourier-periodic-systems",
+  "purpose": "Executable positive and premise-boundary controls for the four-sample periodic Fourier transfer.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded finite Fourier claim.",
+  "cases": [
+    {
+      "claim_id": "FPS-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "periodic_four_sample_dft",
+      "inputs": {
+        "signal": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "3",
+            "0"
+          ],
+          [
+            "4",
+            "0"
+          ]
+        ]
+      },
+      "expected": {
+        "transform": [
+          [
+            "10",
+            "0"
+          ],
+          [
+            "-2",
+            "2"
+          ],
+          [
+            "-2",
+            "0"
+          ],
+          [
+            "-2",
+            "-2"
+          ]
+        ],
+        "input_squared_norm": "30",
+        "output_squared_norm": "120",
+        "inverse_exact": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "FPS-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "linear_nonperiodic_convolution",
+      "violated_premise": "Periodic boundary convention",
+      "inputs": {
+        "signal_a": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "signal_b": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "expected": {
+        "linear_prefix": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "circular_wrap_result": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "frequency_product_identity": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "FPS-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "missing_inverse_normalization",
+      "violated_premise": "Inverse divided by four",
+      "inputs": {
+        "signal": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "3",
+            "0"
+          ],
+          [
+            "4",
+            "0"
+          ]
+        ]
+      },
+      "expected": {
+        "unscaled_inverse": [
+          [
+            "4",
+            "0"
+          ],
+          [
+            "8",
+            "0"
+          ],
+          [
+            "12",
+            "0"
+          ],
+          [
+            "16",
+            "0"
+          ]
+        ],
+        "round_trip_exact": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "FPS-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "noninvertible_sampling",
+      "violated_premise": "All four samples identify the four-sample signal",
+      "inputs": {
+        "candidate_a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "candidate_b": [
+          "1",
+          "2",
+          "9",
+          "4"
+        ],
+        "sampling_indices": [
+          "0",
+          "1",
+          "1",
+          "3"
+        ]
+      },
+      "expected": {
+        "observed_samples": [
+          "1",
+          "2",
+          "2",
+          "4"
+        ],
+        "candidate_count": 2,
+        "same_observation": true,
+        "unique_recovery": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "FPS-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "wrong_sample_cardinality",
+      "violated_premise": "Exactly four complex samples required",
+      "inputs": {
+        "signal": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "3",
+            "0"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "ValueError",
+        "promotion": "refused"
+      }
+    }
+  ]
+}
