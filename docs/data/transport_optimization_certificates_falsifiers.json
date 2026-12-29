@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.transport-optimization-certificates.falsifiers.r001",
+  "connection_id": "transport-optimization-certificates",
+  "purpose": "Executable positive and premise-boundary controls for transporting rational primal-dual certificates through positive diagonal substitutions.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded certificate-transport claim.",
+  "cases": [
+    {
+      "claim_id": "TOC-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "positive_diagonal_certificate_transport",
+      "inputs": {
+        "A": [["1", "1"], ["1", "0"]],
+        "b": ["4", "2"],
+        "c": ["3", "2"],
+        "x": ["2", "2"],
+        "y": ["2", "1"],
+        "scales": ["2", "1/2"]
+      },
+      "expected": {
+        "transformed_primal": ["1", "4"],
+        "original_optimum": "10",
+        "transformed_optimum": "10",
+        "original_certified": true,
+        "transformed_certified": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "TOC-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "negative_diagonal_scale",
+      "violated_premise": "Every diagonal scale must be positive",
+      "inputs": {
+        "A": [["1", "1"], ["1", "0"]],
+        "b": ["4", "2"],
+        "c": ["3", "2"],
+        "x": ["2", "2"],
+        "y": ["2", "1"],
+        "scales": ["-1", "1"]
+      },
+      "expected": {
+        "observed": "transport_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "TOC-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "singular_diagonal_scale",
+      "violated_premise": "The diagonal substitution must be nonsingular",
+      "inputs": {
+        "A": [["1", "1"], ["1", "0"]],
+        "b": ["4", "2"],
+        "c": ["3", "2"],
+        "x": ["2", "2"],
+        "y": ["2", "1"],
+        "scales": ["0", "1"]
+      },
+      "expected": {
+        "observed": "transport_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "TOC-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "dimension_mismatch",
+      "violated_premise": "A scale must be supplied for every optimization variable",
+      "inputs": {
+        "A": [["1", "1"], ["1", "0"]],
+        "b": ["4", "2"],
+        "c": ["3", "2"],
+        "x": ["2", "2"],
+        "y": ["2", "1"],
+        "scales": ["2"]
+      },
+      "expected": {
+        "observed": "transport_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "TOC-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "invalid_original_primal_witness",
+      "violated_premise": "The original primal witness must already be feasible and certified",
+      "inputs": {
+        "A": [["1", "1"], ["1", "0"]],
+        "b": ["4", "2"],
+        "c": ["3", "2"],
+        "x": ["3", "2"],
+        "y": ["2", "1"],
+        "scales": ["2", "1/2"]
+      },
+      "expected": {
+        "original_primal_feasible": false,
+        "transformed_primal_feasible": false,
+        "certified": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
+
