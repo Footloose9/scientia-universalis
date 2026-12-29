@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.lp-duality.falsifiers.r001",
+  "connection_id": "lp-duality",
+  "purpose": "Executable positive and premise-boundary controls for exact primal-dual and Farkas certificates.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded certificate claim.",
+  "cases": [
+    {
+      "claim_id": "LPD-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "matching_primal_dual_and_farkas_witnesses",
+      "inputs": {
+        "A": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "b": [
+          "4",
+          "2"
+        ],
+        "c": [
+          "3",
+          "2"
+        ],
+        "x": [
+          "2",
+          "2"
+        ],
+        "y": [
+          "2",
+          "1"
+        ],
+        "infeasible_A": [
+          [
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ],
+        "infeasible_b": [
+          "1",
+          "-2"
+        ],
+        "infeasible_y": [
+          "1",
+          "1"
+        ]
+      },
+      "expected": {
+        "primal_value": "10",
+        "dual_value": "10",
+        "primal_feasible": true,
+        "dual_feasible": true,
+        "certified_optimal": true,
+        "farkas_infeasible": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "LPD-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "infeasible_primal_witness",
+      "violated_premise": "The proposed primal witness must satisfy Ax <= b and x >= 0",
+      "inputs": {
+        "A": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "b": [
+          "4",
+          "2"
+        ],
+        "c": [
+          "3",
+          "2"
+        ],
+        "x": [
+          "3",
+          "2"
+        ],
+        "y": [
+          "2",
+          "1"
+        ]
+      },
+      "expected": {
+        "primal_feasible": false,
+        "dual_feasible": true,
+        "certified_optimal": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LPD-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "infeasible_dual_witness",
+      "violated_premise": "The proposed dual witness must satisfy A transpose y >= c and y >= 0",
+      "inputs": {
+        "A": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "b": [
+          "4",
+          "2"
+        ],
+        "c": [
+          "3",
+          "2"
+        ],
+        "x": [
+          "2",
+          "2"
+        ],
+        "y": [
+          "1",
+          "0"
+        ]
+      },
+      "expected": {
+        "primal_feasible": true,
+        "dual_feasible": false,
+        "certified_optimal": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LPD-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "unequal_primal_dual_objectives",
+      "violated_premise": "Matching feasible objective values are required for an optimality certificate",
+      "inputs": {
+        "A": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "b": [
+          "4",
+          "2"
+        ],
+        "c": [
+          "3",
+          "2"
+        ],
+        "x": [
+          "2",
+          "2"
+        ],
+        "y": [
+          "3",
+          "1"
+        ]
+      },
+      "expected": {
+        "primal_feasible": true,
+        "dual_feasible": true,
+        "primal_value": "10",
+        "dual_value": "14",
+        "certified_optimal": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LPD-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "integer_optimization_not_encoded",
+      "violated_premise": "The certificate is for rational linear optimization, not an integer-restricted optimization problem",
+      "inputs": {
+        "A": [
+          [
+            "2"
+          ]
+        ],
+        "b": [
+          "3"
+        ],
+        "c": [
+          "1"
+        ],
+        "continuous_x": [
+          "3/2"
+        ],
+        "continuous_y": [
+          "1/2"
+        ],
+        "integer_feasible_x": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": {
+        "continuous_certificate": true,
+        "continuous_optimum": "3/2",
+        "integer_optimum": "1",
+        "same_problem": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
