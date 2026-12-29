@@ -103,7 +103,7 @@ class FourierPeriodicFalsificationLedgerTests(unittest.TestCase):
             for index in map(int, case["inputs"]["sampling_indices"])
         )
         self.assertEqual(first, second)
-        self.assertEqual(list(first), case["expected"]["observed_samples"])
+        self.assertEqual(list(first), [int(value) for value in case["expected"]["observed_samples"]])
         self.assertEqual(case["expected"]["candidate_count"], 2)
         self.assertTrue(case["expected"]["same_observation"])
         self.assertNotEqual(
