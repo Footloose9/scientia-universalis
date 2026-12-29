@@ -28,9 +28,13 @@ class ConnectionPromotionGateTests(unittest.TestCase):
 
     def test_catalogue_scans_every_linked_ledger(self):
         result = load_and_validate_catalogue()
-        self.assertEqual(result["linked_ledgers"], 1)
+        self.assertEqual(result["linked_ledgers"], 2)
         self.assertEqual(
             result["summaries"]["graph-diffusion-consensus"],
+            {"accepted": 1, "refused": 4, "case_count": 5},
+        )
+        self.assertEqual(
+            result["summaries"]["linear-resistive-network"],
             {"accepted": 1, "refused": 4, "case_count": 5},
         )
 
