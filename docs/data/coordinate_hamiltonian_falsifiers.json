@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.coordinate-hamiltonian.falsifiers.r001",
+  "connection_id": "coordinate-hamiltonian",
+  "purpose": "Executable positive and premise-boundary controls for conjugating the normalized quadratic midpoint map with its quadratic metric.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded coordinate-Hamiltonian claim.",
+  "cases": [
+    {
+      "claim_id": "CH-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "invertible_conjugated_midpoint_map",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["2", "0"], ["0", "1"]],
+        "h": "1"
+      },
+      "expected": {
+        "next_state": ["3/5", "-8/5"],
+        "energy_before": "2",
+        "energy_after": "2",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "CH-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "singular_basis",
+      "violated_premise": "The coordinate transformation must be invertible",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["1", "2"], ["2", "4"]],
+        "h": "1"
+      },
+      "expected": {
+        "observed": "singular_basis_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CH-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "one_sided_coordinate_update",
+      "violated_premise": "The state and evolution map must be transformed consistently",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["2", "0"], ["0", "1"]],
+        "h": "1",
+        "correct_state": ["3/5", "-8/5"],
+        "one_sided_state": ["3/5", "-4/5"]
+      },
+      "expected": {
+        "correct_equals_one_sided": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CH-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "untransformed_euclidean_norm",
+      "violated_premise": "The preserved quantity is the transformed quadratic energy, not the ordinary coordinate norm",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["2", "0"], ["0", "1"]],
+        "h": "1"
+      },
+      "expected": {
+        "ordinary_norm_before": "1",
+        "ordinary_norm_after": "73/25",
+        "ordinary_norm_preserved": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CH-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "wrong_metric_after_shear",
+      "violated_premise": "Changing coordinates without transforming the metric changes the energy statement",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["1", "1"], ["0", "1"]],
+        "h": "1"
+      },
+      "expected": {
+        "correct_state": ["7/5", "-4/5"],
+        "transformed_energy": "1/2",
+        "ordinary_norm_after": "13/5",
+        "ordinary_norm_preserved": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
+
