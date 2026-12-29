@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.coordinate-hamiltonian.r002",
+  "title": "Parameterized coordinate-Hamiltonian invariance family",
+  "purpose": "Generalize the R001 consistent-congruence midpoint claim over bounded exact-rational bases, states, and steps without altering the R001 ledger.",
+  "parent_ledger": "docs/data/coordinate_hamiltonian_falsifiers.json",
+  "source_connection": "coordinate-hamiltonian",
+  "parameter_domain": {
+    "basis_entries": [-1, 0, 1],
+    "basis_dimension": "2x2",
+    "basis_determinant_nonzero": true,
+    "state_entries": [-1, 0, 1],
+    "midpoint_steps": ["-1/2", "0", "1/4", "1"]
+  },
+  "accepted_family": {
+    "id": "CH-R002-A01",
+    "fixture_count": 1728,
+    "factorization": "48 invertible bases x 9 states x 4 midpoint steps",
+    "invariants": ["transformed_energy_preserved", "inverse_coordinate_replay"]
+  },
+  "boundary_controls": [
+    {
+      "id": "CH-R002-N01",
+      "control_kind": "singular_basis",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "CH-R002-N02",
+      "control_kind": "one_sided_coordinate_update",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "CH-R002-N03",
+      "control_kind": "untransformed_euclidean_norm",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "CH-R002-N04",
+      "control_kind": "wrong_metric_after_shear",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
