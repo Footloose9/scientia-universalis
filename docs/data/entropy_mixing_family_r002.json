@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.entropy-mixing.r002",
+  "source_connection": "entropy-mixing",
+  "purpose": "Exhaustive bounded integer checks of permutation invariance and entropy increase under admissible pair equalization at fixed total.",
+  "parent_ledgers": [
+    "docs/data/entropy_mixing_falsifiers.json"
+  ],
+  "parameterization": {
+    "count_vector_length": 4,
+    "positive_totals": [1, 2, 3, 4, 5, 6],
+    "permutation_rule": "cyclic right shift",
+    "equalization_rule": "replace an unordered pair whose difference is at least two with its floor/ceil integer average while preserving the pair total",
+    "accepted_families": [
+      {
+        "id": "EM-R002-A01",
+        "fixture_count": 209,
+        "factorization": "all nonnegative four-bin vectors with total 1 through 6",
+        "invariant": "permutations have equal exact entropy"
+      },
+      {
+        "id": "EM-R002-A02",
+        "fixture_count": 552,
+        "factorization": "all six unordered coordinate pairs across those vectors where the pair difference is at least two",
+        "invariant": "admissible pair equalization strictly increases exact entropy"
+      }
+    ],
+    "accepted_fixture_count": 761,
+    "premises": [
+      "nonnegative integer counts",
+      "equal positive total",
+      "exact integer-product entropy ordering",
+      "equalization is admissible only when the pair average remains an integer pair"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "EM-R002-N01",
+      "control_kind": "unequal_total_counts",
+      "parent_case_id": "EM-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "EM-R002-N02",
+      "control_kind": "invalid_count_domain",
+      "parent_case_id": "EM-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "EM-R002-N03",
+      "control_kind": "odd_pair_average",
+      "parent_case_id": "EM-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "EM-R002-N04",
+      "control_kind": "many_to_one_reversibility_inference",
+      "parent_case_id": "EM-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
