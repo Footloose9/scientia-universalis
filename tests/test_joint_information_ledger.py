@@ -72,9 +72,9 @@ class JointInformationLedgerTests(unittest.TestCase):
         rows = [tuple(row) for row in case["inputs"]["support"]]
         weights = case["inputs"]["weights"]
         observed = weighted_distribution(rows, weights, tuple(case["inputs"]["checked_subset"]))
-        reference = {0: Q(1, 2), 1: Q(1, 2)}
-        self.assertEqual(observed[0], Q(2, 5))
-        self.assertEqual(observed[1], Q(3, 5))
+        reference = {(0,): Q(1, 2), (1,): Q(1, 2)}
+        self.assertEqual(observed[(0,)], Q(2, 5))
+        self.assertEqual(observed[(1,)], Q(3, 5))
         self.assertNotEqual(observed, reference)
         self.assertFalse(case["expected"]["weighted_marginal_equal"])
         self.assertEqual(case["expected"]["promotion"], "refused")
