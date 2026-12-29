@@ -470,7 +470,8 @@
           "energy": "1/2",
           "determinant": "1"
         },
-        "scope": "245 state/step cases and five determinant checks; exact rational arithmetic."
+        "scope": "245 state/step cases and five determinant checks; exact rational arithmetic.",
+        "falsification_ledger": "docs/data/hamiltonian_midpoint_falsifiers.json"
       }
     },
     {
