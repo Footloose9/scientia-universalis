@@ -241,7 +241,8 @@
             "15/2"
           ]
         },
-        "scope": "162 state/permutation fixtures using the existing graph diffusion function."
+        "scope": "162 state/permutation fixtures using the existing graph diffusion function.",
+        "falsification_ledger": "docs/data/graph_relabeling_falsifiers.json"
       }
     },
     {
