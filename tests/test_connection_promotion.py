@@ -1,14 +1,18 @@
 import copy
 import json
 import unittest
+from pathlib import Path
 
 from examples.connection_promotion import load_and_validate, validate_ledger
+
+
+LEDGER = Path(__file__).resolve().parents[1] / "docs/data/graph_diffusion_falsifiers.json"
 
 
 class ConnectionPromotionGateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open("docs/data/graph_diffusion_falsifiers.json", encoding="utf-8") as handle:
+        with LEDGER.open(encoding="utf-8") as handle:
             cls.ledger = json.load(handle)
 
     def test_current_ledger_has_mechanical_dispositions(self):
