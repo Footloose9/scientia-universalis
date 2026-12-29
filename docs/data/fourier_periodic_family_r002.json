@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.fourier-periodic.r002",
+  "source_connection": "fourier-periodic-systems",
+  "purpose": "Exhaustive bounded integer checks of four-point periodic DFT recovery, Parseval scaling, and circular-convolution diagonalization.",
+  "parent_ledgers": [
+    "docs/data/fourier_periodic_falsifiers.json"
+  ],
+  "parameterization": {
+    "signal_values": ["-2", "-1", "0", "1", "2"],
+    "signal_shape": "four real samples embedded in Gaussian rationals",
+    "convolution_values": ["0", "1"],
+    "accepted_families": [
+      {
+        "id": "FPS-R002-A01",
+        "fixture_count": 625,
+        "factorization": "5^4 real integer four-sample signals",
+        "invariants": [
+          "the exact inverse DFT recovers every signal",
+          "the output squared norm is four times the input squared norm"
+        ]
+      },
+      {
+        "id": "FPS-R002-A02",
+        "fixture_count": 256,
+        "factorization": "16 binary signals paired with 16 binary signals",
+        "invariant": "the DFT of circular convolution equals componentwise frequency multiplication"
+      }
+    ],
+    "accepted_fixture_count": 881,
+    "premises": [
+      "exactly four periodic samples",
+      "Gaussian-rational arithmetic",
+      "the inverse DFT is normalized by one fourth",
+      "convolution is circular on the four-sample period"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "FPS-R002-N01",
+      "control_kind": "linear_nonperiodic_convolution",
+      "parent_case_id": "FPS-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "FPS-R002-N02",
+      "control_kind": "missing_inverse_normalization",
+      "parent_case_id": "FPS-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "FPS-R002-N03",
+      "control_kind": "noninvertible_sampling",
+      "parent_case_id": "FPS-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "FPS-R002-N04",
+      "control_kind": "wrong_sample_cardinality",
+      "parent_case_id": "FPS-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
