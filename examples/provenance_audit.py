@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-HTTPS_RE = re.compile(r"^https://[^\\s]+$")
+HTTPS_RE = re.compile(r"^https://[^\s]+$")
 
 
 def _finding(code: str, path: str, message: str) -> dict[str, str]:
