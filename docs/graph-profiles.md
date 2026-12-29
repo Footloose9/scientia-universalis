@@ -29,4 +29,9 @@ The implementation accepts only finite simple undirected graphs:
 - a profile match remains a candidate structural equivalence, not proof of identity;
 - the operation does not infer missing edges or discover a unique hidden topology from partial observations.
 
-The tests use exact finite fixtures and relabeled counterexamples. Existing graph-diffusion code remains separate because it carries weighted dynamical assumptions that this structural descriptor does not share.
+The tests use exact finite fixtures and relabeled counterexamples.
+
+## Concrete falsifier
+
+Two six-node trees provide an adversarial profile collision. Their screening profiles are identical: degree sequence (3, 2, 2, 1, 1, 1), one connected component, cycle rank 0, bipartite true, and zero triangles. Their bounded canonical codes differ, and the exact isomorphism check rejects them as non-isomorphic. This is a finite counterexample to treating profile equality as topology identity; the regression is preserved in tests/test_graph_profiles.py.
+ Existing graph-diffusion code remains separate because it carries weighted dynamical assumptions that this structural descriptor does not share.
