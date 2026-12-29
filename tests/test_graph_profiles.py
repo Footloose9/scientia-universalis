@@ -69,11 +69,11 @@ class GraphProfileTests(unittest.TestCase):
             (1, 3),
         ]
         second = [
-            (0, 3),
-            (0, 4),
+            (0, 1),
+            (0, 2),
             (0, 5),
-            (1, 2),
-            (1, 3),
+            (1, 4),
+            (2, 3),
         ]
 
         self.assertEqual(graph_profile(6, first), graph_profile(6, second))
