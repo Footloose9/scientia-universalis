@@ -728,7 +728,8 @@
           "entropy_before_bits": "0",
           "entropy_after_bits": "3/2"
         },
-        "scope": "156 path state/weight/step fixtures, plus a four-cycle example. Exact entropy ordering."
+        "scope": "156 path state/weight/step fixtures, plus a four-cycle example. Exact entropy ordering.",
+        "falsification_ledger": "docs/data/conserved_mass_entropy_falsifiers.json"
       }
     },
     {
