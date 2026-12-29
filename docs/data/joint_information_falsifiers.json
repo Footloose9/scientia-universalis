@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.joint-information.falsifiers.r001",
+  "connection_id": "joint-information",
+  "purpose": "Executable positive and premise-boundary controls for the finite joint-information counterexample.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded marginal-versus-joint claim.",
+  "cases": [
+    {
+      "claim_id": "JI-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "uniform_binary_cube_vs_even_parity",
+      "inputs": {
+        "full_model": "uniform_binary_cube",
+        "parity_model": "uniform_even_parity_triples",
+        "required_subsets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "full_outcomes": 8,
+        "parity_outcomes": 4,
+        "proper_marginals_equal": true,
+        "joint_support_equal": false,
+        "full_entropy_bits": "3",
+        "parity_entropy_bits": "2",
+        "entropy_difference_bits": "1",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "JI-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "nonuniform_support_weights",
+      "violated_premise": "Uniform distribution on each finite support",
+      "inputs": {
+        "reference_model": "uniform_binary_coordinate",
+        "support": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "weights": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "checked_subset": [
+          0
+        ]
+      },
+      "expected": {
+        "weighted_marginal_equal": false,
+        "weighted_coordinate_zero": [
+          "2/5",
+          "3/5"
+        ],
+        "reference_coordinate_zero": [
+          "1/2",
+          "1/2"
+        ],
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "JI-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "ternary_outcome_domain",
+      "violated_premise": "Binary triples",
+      "inputs": {
+        "support": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "outcome_values": [
+          0,
+          1,
+          2
+        ],
+        "binary_domain": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "JI-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "incomplete_projection_coverage",
+      "violated_premise": "Compare identical coordinate subsets across all one- and two-coordinate projections",
+      "inputs": {
+        "checked_subsets": [
+          [
+            0
+          ]
+        ],
+        "required_subsets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "compared_models": [
+          "uniform_binary_cube",
+          "uniform_even_parity_triples"
+        ]
+      },
+      "expected": {
+        "selected_marginal_equal": true,
+        "coverage_complete": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "JI-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "entropy_only_joint_inference",
+      "violated_premise": "Equal entropy is not the stated proper-marginal premise",
+      "inputs": {
+        "model_a": "uniform_even_parity_triples",
+        "model_b": "uniform_fixed_first_bit_triples",
+        "outcomes_a": 4,
+        "outcomes_b": 4
+      },
+      "expected": {
+        "entropy_a_bits": "2",
+        "entropy_b_bits": "2",
+        "entropy_equal": true,
+        "joint_support_equal": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
