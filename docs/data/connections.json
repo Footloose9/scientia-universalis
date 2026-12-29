@@ -418,7 +418,8 @@
           "middle": "6",
           "minimum_energy": "10"
         },
-        "scope": "225 boundary/resistance fixtures, five perturbations each; exact quadratic identity."
+        "scope": "225 boundary/resistance fixtures, five perturbations each; exact quadratic identity.",
+        "falsification_ledger": "docs/data/dirichlet_minimum_falsifiers.json"
       }
     },
     {
