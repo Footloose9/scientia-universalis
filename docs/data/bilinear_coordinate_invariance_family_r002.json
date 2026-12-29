@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.bilinear-coordinate-invariance.r002",
+  "title": "Parameterized bilinear coordinate-invariance family",
+  "purpose": "Generalize the R001 consistent-congruence scalar claim over bounded exact-rational bilinear forms, invertible bases, and vector pairs without altering the R001 ledger.",
+  "parent_ledger": "docs/data/bilinear_coordinate_invariance_falsifiers.json",
+  "source_connection": "bilinear-coordinate-invariance",
+  "parameter_domain": {
+    "form_family": [
+      [[2, 1], [1, 3]],
+      [[1, 0], [0, 2]],
+      [[2, -1], [1, 1]]
+    ],
+    "basis_entries": [-1, 0, 1],
+    "basis_dimension": "2x2",
+    "basis_determinant_nonzero": true,
+    "vector_entries": [-1, 0, 1],
+    "arithmetic": "exact rational"
+  },
+  "accepted_family": {
+    "id": "BCI-R002-A01",
+    "fixture_count": 11664,
+    "factorization": "3 forms x 48 invertible bases x 9 first vectors x 9 second vectors",
+    "invariants": [
+      "scalar_bilinear_evaluation",
+      "consistent_congruence_invariance",
+      "invertible_basis_binding"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "BCI-R002-N01",
+      "control_kind": "singular_basis_change",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "BCI-R002-N02",
+      "control_kind": "wrong_congruence_orientation",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "BCI-R002-N03",
+      "control_kind": "one_sided_coordinate_change",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "BCI-R002-N04",
+      "control_kind": "ordinary_euclidean_norm_transfer",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
