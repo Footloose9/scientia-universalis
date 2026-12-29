@@ -27,7 +27,7 @@ class ProvenanceBoundaryTests(unittest.TestCase):
     def test_noassertion_rights_hold_is_fail_closed(self):
         mutated = copy.deepcopy(self.sources)
         mutated["sources"][0]["repository_license"] = "NOASSERTION"
-        mutated["sources"][0]["rights"] = "No redistribution review recorded."
+        mutated["sources"][0]["rights"] = "No clearance statement."
         result = audit_sources(mutated)
         self.assertTrue(any(item["code"] == "RIGHTS" for item in result["errors"]))
         self.assertEqual(result["holds"], [])
