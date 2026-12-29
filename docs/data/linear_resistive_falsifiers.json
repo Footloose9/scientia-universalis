@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.linear-resistive-network.falsifiers.r001",
+  "connection_id": "linear-resistive-network",
+  "purpose": "Executable positive and premise-boundary controls for the stated steady linear network transfer.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded claim.",
+  "cases": [
+    {
+      "claim_id": "LRN-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "positive_linear_fixed_boundaries",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "2",
+        "r2": "3"
+      },
+      "expected": {
+        "flow": "2",
+        "middle": "6",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "LRN-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "nonpositive_resistance",
+      "violated_premise": "Positive constant resistance",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "0",
+        "r2": "1"
+      },
+      "expected": {
+        "observed": "solver_rejects",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LRN-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "internal_injection",
+      "violated_premise": "No source at the interior node",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "1",
+        "r2": "1",
+        "injection": "1"
+      },
+      "expected": {
+        "left_flow": "11/2",
+        "right_flow": "9/2",
+        "flows_equal": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LRN-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "nonlinear_resistance",
+      "violated_premise": "Linear time-independent edge laws",
+      "inputs": {
+        "left": "10",
+        "right": "2",
+        "r1": "2",
+        "r2": "3",
+        "nonlinear_coefficient": "1",
+        "scale": "3"
+      },
+      "expected": {
+        "base_flow": "8/13",
+        "scaled_flow": "24/29",
+        "scaled_base_flow": "24/13",
+        "superposition_preserved": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "LRN-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "unfixed_boundary",
+      "violated_premise": "Fixed endpoint potentials",
+      "inputs": {
+        "left": "10",
+        "candidate_right_values": [
+          "0",
+          "1",
+          "2"
+        ],
+        "r1": "1",
+        "r2": "1"
+      },
+      "expected": {
+        "candidate_count": 3,
+        "unique_solutions": true,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
