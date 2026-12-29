@@ -48,7 +48,8 @@
           "flow": "2",
           "middle": "306"
         },
-        "scope": "Exact rational calculation for two series edges; not an independently checked Lean proof or experimental validation."
+        "scope": "Exact rational calculation for two series edges; not an independently checked Lean proof or experimental validation.",
+        "falsification_ledger": "docs/data/linear_resistive_falsifiers.json"
       }
     },
     {
