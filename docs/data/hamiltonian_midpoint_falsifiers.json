@@ -89,7 +89,7 @@
       "expected": {
         "same_sign_second_step_state": [
           "-7/25",
-          "-18/25"
+          "-24/25"
         ],
         "returns_to_initial_state": false,
         "promotion": "refused"
