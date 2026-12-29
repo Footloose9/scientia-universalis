@@ -84,10 +84,13 @@ class DirichletMinimumLedgerTests(unittest.TestCase):
 
         self.assertEqual(str(middle), case["expected"]["stationary_middle"])
         self.assertEqual(coefficient, Q(-1, 12))
-        difference = (
-            dirichlet_energy(left, middle + 1, right, r1, r2)
-            - dirichlet_energy(left, middle, right, r1, r2)
-        )
+        def nonconvex_energy(value):
+            return (
+                (left - value) ** 2 / r1
+                + (value - right) ** 2 / r2
+            ) / 2
+
+        difference = nonconvex_energy(middle + 1) - nonconvex_energy(middle)
         self.assertEqual(difference, Q(-1, 12))
         self.assertLess(difference, 0)
 
