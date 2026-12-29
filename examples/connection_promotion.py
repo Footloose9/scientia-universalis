@@ -6,12 +6,25 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONNECTIONS = ROOT / "docs/data/connections.json"
 DEFAULT_LEDGER = ROOT / "docs/data/graph_diffusion_falsifiers.json"
 
 CLASSIFICATION_TO_PROMOTION = {
     "in_scope": "accepted",
     "outside_premises": "refused",
 }
+
+
+def repository_path(relative_path):
+    """Resolve a repository-relative path without allowing path escape."""
+    if not isinstance(relative_path, str) or not relative_path:
+        raise ValueError("Repository paths must be non-empty strings")
+    candidate = (ROOT / relative_path).resolve()
+    try:
+        candidate.relative_to(ROOT.resolve())
+    except ValueError as exc:
+        raise ValueError("Repository paths must remain inside the repository") from exc
+    return candidate
 
 
 def promotion_decision(case):
@@ -87,5 +100,48 @@ def load_and_validate(path=DEFAULT_LEDGER):
     return validate_ledger(ledger, connection_id="graph-diffusion-consensus")
 
 
+def validate_connection_catalogue(document):
+    """Validate every connection record that declares a falsification ledger."""
+    if document.get("schema_version") != 1:
+        raise ValueError("Unsupported connection catalogue schema version")
+    connections = document.get("connections")
+    if not isinstance(connections, list):
+        raise ValueError("Connection catalogue requires a connections list")
+
+    summaries = {}
+    for record in connections:
+        connection_id = record.get("id")
+        evidence = record.get("evidence")
+        if not isinstance(connection_id, str) or not connection_id:
+            raise ValueError("Every connection record requires a non-empty id")
+        if not isinstance(evidence, dict):
+            raise ValueError(f"{connection_id}: evidence must be an object")
+
+        ledger_ref = evidence.get("falsification_ledger")
+        if ledger_ref is None:
+            continue
+
+        ledger_path = repository_path(ledger_ref)
+        if not ledger_path.is_file():
+            raise ValueError(f"{connection_id}: falsification ledger does not exist")
+        with ledger_path.open(encoding="utf-8") as handle:
+            ledger = json.load(handle)
+        summaries[connection_id] = validate_ledger(
+            ledger, connection_id=connection_id
+        )
+
+    return {
+        "linked_ledgers": len(summaries),
+        "summaries": summaries,
+    }
+
+
+def load_and_validate_catalogue(path=DEFAULT_CONNECTIONS):
+    path = Path(path)
+    with path.open(encoding="utf-8") as handle:
+        document = json.load(handle)
+    return validate_connection_catalogue(document)
+
+
 if __name__ == "__main__":
-    print(json.dumps(load_and_validate(), sort_keys=True))
+    print(json.dumps(load_and_validate_catalogue(), sort_keys=True))

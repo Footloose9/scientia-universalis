@@ -3,7 +3,12 @@ import json
 import unittest
 from pathlib import Path
 
-from examples.connection_promotion import load_and_validate, validate_ledger
+from examples.connection_promotion import (
+    load_and_validate,
+    load_and_validate_catalogue,
+    validate_connection_catalogue,
+    validate_ledger,
+)
 
 
 LEDGER = Path(__file__).resolve().parents[1] / "docs/data/graph_diffusion_falsifiers.json"
@@ -20,6 +25,30 @@ class ConnectionPromotionGateTests(unittest.TestCase):
             load_and_validate(),
             {"accepted": 1, "refused": 4, "case_count": 5},
         )
+
+    def test_catalogue_scans_every_linked_ledger(self):
+        result = load_and_validate_catalogue()
+        self.assertEqual(result["linked_ledgers"], 1)
+        self.assertEqual(
+            result["summaries"]["graph-diffusion-consensus"],
+            {"accepted": 1, "refused": 4, "case_count": 5},
+        )
+
+    def test_catalogue_binds_ledger_to_record_id(self):
+        document = {
+            "schema_version": 1,
+            "connections": [
+                {
+                    "id": "different-connection",
+                    "evidence": {
+                        "falsification_ledger": "docs/data/graph_diffusion_falsifiers.json"
+                    },
+                }
+            ],
+        }
+
+        with self.assertRaisesRegex(ValueError, "wrong connection"):
+            validate_connection_catalogue(document)
 
     def test_outside_premise_case_cannot_claim_acceptance(self):
         ledger = copy.deepcopy(self.ledger)
