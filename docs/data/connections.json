@@ -174,7 +174,8 @@
           "input_squared_norm": "30",
           "output_squared_norm": "120"
         },
-        "scope": "82 inversion/norm cases and 256 binary convolution pairs; exact arithmetic."
+        "scope": "82 inversion/norm cases and 256 binary convolution pairs; exact arithmetic.",
+        "falsification_ledger": "docs/data/fourier_periodic_falsifiers.json"
       }
     },
     {
