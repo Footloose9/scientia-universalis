@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.graph-relabeling.falsifiers.r001",
+  "connection_id": "graph-relabeling",
+  "purpose": "Executable positive and premise-boundary controls for graph relabeling equivariance.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded equivariance claim.",
+  "cases": [
+    {
+      "claim_id": "GR-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "consistent_state_vertex_edge_permutation",
+      "inputs": {
+        "state": [
+          "10",
+          "2",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ]
+        ],
+        "step": "1/4",
+        "permutation": [
+          2,
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "original": [
+          "8",
+          "3",
+          "1"
+        ],
+        "relabeled": [
+          "1",
+          "3",
+          "8"
+        ],
+        "equivariant": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "GR-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "state_only_permutation",
+      "violated_premise": "Weights and edges transformed consistently",
+      "inputs": {
+        "state": [
+          "10",
+          "2",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ]
+        ],
+        "step": "1/4",
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "transformed_edges": "unchanged"
+      },
+      "expected": {
+        "observed": [
+          "1/2",
+          "11/2",
+          "6"
+        ],
+        "equivariant": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GR-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "changed_edge_weight",
+      "violated_premise": "Changing weights is not relabeling",
+      "inputs": {
+        "state": [
+          "10",
+          "2",
+          "0"
+        ],
+        "transformed_state": [
+          "0",
+          "2",
+          "10"
+        ],
+        "transformed_edges": [
+          [
+            2,
+            1,
+            "2"
+          ],
+          [
+            1,
+            0,
+            "2"
+          ]
+        ],
+        "step": "1/4"
+      },
+      "expected": {
+        "observed": [
+          "1",
+          "5",
+          "6"
+        ],
+        "equivariant": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GR-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "non_bijective_vertex_mapping",
+      "violated_premise": "Bijection of vertices",
+      "inputs": {
+        "state": [
+          "10",
+          "2",
+          "0"
+        ],
+        "permutation": [
+          0,
+          0,
+          1
+        ],
+        "vertex_count": 3
+      },
+      "expected": {
+        "bijection_valid": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GR-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "edge_mapping_inconsistent_with_state",
+      "violated_premise": "State and weighted edges must use the same vertex mapping",
+      "inputs": {
+        "state": [
+          "10",
+          "2",
+          "0"
+        ],
+        "transformed_state": [
+          "0",
+          "2",
+          "10"
+        ],
+        "transformed_edges": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ]
+        ],
+        "step": "1/4"
+      },
+      "expected": {
+        "observed": [
+          "1/2",
+          "11/2",
+          "6"
+        ],
+        "equivariant": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
