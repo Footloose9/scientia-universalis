@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.diffusion-foundation.r002",
+  "title": "Parameterized diffusion, spectral diffusion, and conserved-mass entropy family",
+  "purpose": "Generalize the three foundational R001 connections over bounded rational fixture families while preserving the original ledgers as immutable baselines.",
+  "parent_ledgers": [
+    "docs/data/graph_diffusion_falsifiers.json",
+    "docs/data/spectral_diffusion_energy_falsifiers.json",
+    "docs/data/conserved_mass_entropy_falsifiers.json"
+  ],
+  "source_connections": [
+    "graph-diffusion-consensus",
+    "spectral-diffusion-energy",
+    "conserved-mass-entropy"
+  ],
+  "parameter_domain": {
+    "path_state_dimension": 3,
+    "path_state_values": [0, 1, 2],
+    "path_zero_state_excluded": true,
+    "path_edge_weights": [1, 2],
+    "admissible_steps": ["0", "1/8", "1/4"],
+    "cycle_state_dimension": 4,
+    "cycle_state_values": [-1, 0, 1],
+    "cycle_steps": ["0", "1/8", "1/4", "1/2"],
+    "arithmetic": "exact rational"
+  },
+  "accepted_families": [
+    {
+      "id": "DF-R002-A01",
+      "operator": "graph-diffusion-consensus",
+      "fixture_count": 156,
+      "scope": "All nonzero length-three path states over {0,1,2}, both permitted positive path weights, and all three admissible steps.",
+      "invariants": ["mass_preserved", "nonnegative_output", "entropy_non_decreasing"]
+    },
+    {
+      "id": "DF-R002-A02",
+      "operator": "spectral-diffusion-energy",
+      "fixture_count": 324,
+      "scope": "All length-four cycle states over {-1,0,1} and the four stated spectral steps.",
+      "invariants": ["operator_agreement", "mass_preserved", "cycle_energy_non_increasing"]
+    }
+  ],
+  "boundary_controls": [
+    {
+      "id": "DF-R002-N01",
+      "control_kind": "inadmissible_explicit_euler_step",
+      "description": "A four-cycle step of 3/4 exceeds the convex-combination bound.",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DF-R002-N02",
+      "control_kind": "signed_probability_state",
+      "description": "The entropy composition is not defined for a negative mass component.",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DF-R002-N03",
+      "control_kind": "changed_cycle_weight",
+      "description": "Changing every cycle edge weight from one to two is not the unit-weight spectral operator.",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "DF-R002-N04",
+      "control_kind": "non_strict_energy_boundary",
+      "description": "At the endpoint 1/2, the alternating mode has equal rather than strictly lower energy.",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
