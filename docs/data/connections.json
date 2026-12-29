@@ -600,7 +600,8 @@
           "before_bits": "0",
           "after_bits": "2"
         },
-        "scope": "124 count triples with all six permutations and 192 admissible pair-averaging cases."
+        "scope": "124 count triples with all six permutations and 192 admissible pair-averaging cases.",
+        "falsification_ledger": "docs/data/entropy_mixing_falsifiers.json"
       }
     },
     {
