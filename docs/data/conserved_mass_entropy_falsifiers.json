@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.conserved-mass-entropy.falsifiers.r001",
+  "connection_id": "conserved-mass-entropy",
+  "purpose": "Executable positive and premise-boundary controls for mass-preserving symmetric diffusion interpreted as normalized probability mixing.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded mass-and-entropy claim.",
+  "cases": [
+    {
+      "claim_id": "CME-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "symmetric_admissible_mass_mixing",
+      "inputs": {
+        "state": ["4", "0", "0", "0"],
+        "edges": [[0, 1, "1"], [1, 2, "1"], [2, 3, "1"], [3, 0, "1"]],
+        "h": "1/4"
+      },
+      "expected": {
+        "state": ["2", "1", "0", "1"],
+        "total_before": "4",
+        "total_after": "4",
+        "entropy_product_before": "256",
+        "entropy_product_after": "1",
+        "entropy_comparison": 1,
+        "entropy_before_bits": "0",
+        "entropy_after_bits": "3/2",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "CME-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "inadmissible_step",
+      "violated_premise": "The explicit symmetric diffusion step must satisfy the convex-combination bound",
+      "inputs": {
+        "state": ["4", "0", "0", "0"],
+        "edges": [[0, 1, "1"], [1, 2, "1"], [2, 3, "1"], [3, 0, "1"]],
+        "h": "3/4"
+      },
+      "expected": {
+        "observed": "diffusion_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CME-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "signed_state",
+      "violated_premise": "Masses must be nonnegative for a probability interpretation",
+      "inputs": {
+        "state": ["1", "-1", "1", "-1"],
+        "edges": [[0, 1, "1"], [1, 2, "1"], [2, 3, "1"], [3, 0, "1"]],
+        "h": "1/4"
+      },
+      "expected": {
+        "observed": "mass_domain_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CME-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "zero_total_mass",
+      "violated_premise": "The total mass must be positive before normalization",
+      "inputs": {
+        "state": ["0", "0", "0", "0"],
+        "edges": [[0, 1, "1"], [1, 2, "1"], [2, 3, "1"], [3, 0, "1"]],
+        "h": "1/4"
+      },
+      "expected": {
+        "observed": "mass_domain_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "CME-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "nonpositive_edge_weight",
+      "violated_premise": "Edge weights must be symmetric and positive",
+      "inputs": {
+        "state": ["4", "0", "0", "0"],
+        "edges": [[0, 1, "-1"], [1, 2, "1"], [2, 3, "1"], [3, 0, "1"]],
+        "h": "1/4"
+      },
+      "expected": {
+        "observed": "weight_domain_rejected",
+        "promotion": "refused"
+      }
+    }
+  ]
+}
+
