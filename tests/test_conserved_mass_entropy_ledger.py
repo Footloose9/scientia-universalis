@@ -54,12 +54,13 @@ class ConservedMassEntropyLedgerTests(unittest.TestCase):
 
         normalized = tuple(value / sum(updated) for value in updated)
         self.assertEqual(normalized, (Q(1, 2), Q(1, 4), Q(0), Q(1, 4)))
-        self.assertEqual(
-            sum(-p * Q(p.numerator.bit_length() - 1, 1) for p in normalized if p),
-            Q(0),
+        # For these dyadic probabilities, -log2(p) is the denominator exponent.
+        entropy_bits = sum(
+            p * Q(p.denominator.bit_length() - 1, 1)
+            for p in normalized
+            if p
         )
-        # Exact Shannon value for (1/2, 1/4, 0, 1/4):
-        self.assertEqual(Q(3, 2), Q(3, 2))
+        self.assertEqual(entropy_bits, Q(3, 2))
 
     def test_inadmissible_step_is_rejected(self):
         with self.assertRaises(ValueError):
