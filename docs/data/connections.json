@@ -370,7 +370,8 @@
           "parity_entropy_bits": "2",
           "equal_proper_marginals": "true"
         },
-        "scope": "All six one- and two-coordinate projections compared including exact rational probabilities."
+        "scope": "All six one- and two-coordinate projections compared including exact rational probabilities.",
+        "falsification_ledger": "docs/data/joint_information_falsifiers.json"
       }
     },
     {
