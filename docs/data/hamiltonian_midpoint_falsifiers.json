@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.hamiltonian-midpoint.falsifiers.r001",
+  "connection_id": "hamiltonian-midpoint",
+  "purpose": "Executable positive and boundary controls for the normalized quadratic oscillator midpoint map.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded midpoint claim.",
+  "cases": [
+    {
+      "claim_id": "HM-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "quadratic_oscillator_implicit_midpoint",
+      "inputs": {
+        "q": "1",
+        "p": "0",
+        "h": "1"
+      },
+      "expected": {
+        "next_state": [
+          "3/5",
+          "-4/5"
+        ],
+        "quadratic_energy_before": "1/2",
+        "quadratic_energy_after": "1/2",
+        "determinant": "1",
+        "reverse_step_state": [
+          "1",
+          "0"
+        ],
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "HM-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "nonquadratic_hamiltonian",
+      "violated_premise": "Quadratic Hamiltonian",
+      "inputs": {
+        "q": "1",
+        "p": "1",
+        "h": "1",
+        "alternative_hamiltonian": "q^4/4 + p^2/2",
+        "midpoint_state": [
+          "7/5",
+          "-1/5"
+        ]
+      },
+      "expected": {
+        "alternative_energy_before": "3/4",
+        "alternative_energy_after": "2451/2500",
+        "alternative_energy_difference": "144/625",
+        "energy_preserved": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "HM-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "explicit_euler_instead_of_implicit_midpoint",
+      "violated_premise": "Implicit midpoint update",
+      "inputs": {
+        "q": "1",
+        "p": "0",
+        "h": "1"
+      },
+      "expected": {
+        "euler_state": [
+          "1",
+          "-1"
+        ],
+        "quadratic_energy_before": "1/2",
+        "quadratic_energy_after": "1",
+        "euler_determinant": "2",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "HM-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "same_sign_step_used_for_reversal",
+      "violated_premise": "Reversal requires changing the step sign",
+      "inputs": {
+        "initial_state": [
+          "1",
+          "0"
+        ],
+        "h": "1",
+        "second_step": "1"
+      },
+      "expected": {
+        "same_sign_second_step_state": [
+          "-7/25",
+          "-18/25"
+        ],
+        "returns_to_initial_state": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "HM-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "area_preservation_without_energy_preservation",
+      "violated_premise": "The stated map, not unit determinant alone, establishes the quadratic-energy result",
+      "inputs": {
+        "state": [
+          "1",
+          "1"
+        ],
+        "area_preserving_shear": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "expected": {
+        "shear_determinant": "1",
+        "quadratic_energy_before": "1",
+        "quadratic_energy_after": "5/2",
+        "energy_preserved": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
