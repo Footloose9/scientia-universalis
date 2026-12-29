@@ -5,7 +5,7 @@ Status: implemented; working declaration, not a certification.
 ## Repository identity
 
 - Repository: Footloose9/scientia-universalis
-- Reviewed commit: 42cc63183fc795356deecfb749c9b2e02d7c55c2
+- Reviewed commit: 225c8d738f5572e0140b3a7aca9042fa00b41ace
 - Suite role: scientific evidence and knowledge-atlas track
 - Lineage: original
 - Canonicality: public-research
@@ -19,7 +19,7 @@ This repository retains its existing domain-specific documentation. The machine-
   - `python3 -B -m unittest discover -s tests -v`
   - `node --check docs/atlas.js`
 
-These commands are the actual read-only CI steps from `.github/workflows/validate.yml` at blob `a36a8abeff34ab006781016ea8e9009baac30ff3`, observed on the reviewed commit `42cc63183fc795356deecfb749c9b2e02d7c55c2`. This is a workflow observation, not a scientific claim validation or a replacement for the earlier domain review.
+These commands are the actual read-only CI steps from `.github/workflows/validate.yml` at blob `a36a8abeff34ab006781016ea8e9009baac30ff3`, observed on the reviewed commit `225c8d738f5572e0140b3a7aca9042fa00b41ace`. This is a workflow observation, not a scientific claim validation or a replacement for the earlier domain review.
 
 ## Public/private boundary
 
