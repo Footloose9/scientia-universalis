@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.transport-optimization-certificates.r002",
+  "title": "Parameterized positive-diagonal LP certificate transport family",
+  "purpose": "Generalize the R001 positive-diagonal certificate transport claim over bounded exact-rational row, problem, and variable scalings without altering the R001 ledger.",
+  "parent_ledger": "docs/data/transport_optimization_certificates_falsifiers.json",
+  "source_connection": "transport-optimization-certificates",
+  "parameter_domain": {
+    "base_matrix": [[1, 1], [1, 0]],
+    "base_rhs": [4, 2],
+    "base_objective": [3, 2],
+    "base_primal": [2, 2],
+    "base_dual": [2, 1],
+    "row_scales": ["1/2", "1", "2"],
+    "problem_scales": ["1/2", "1", "2"],
+    "variable_scales": ["1/2", "1", "2"],
+    "arithmetic": "exact rational"
+  },
+  "accepted_family": {
+    "id": "TOC-R002-A01",
+    "fixture_count": 243,
+    "factorization": "9 row scalings x 3 positive problem scalings x 9 positive variable scalings",
+    "invariants": ["primal_feasible", "dual_feasible", "equal_certificate_values", "certified_optimal"]
+  },
+  "boundary_controls": [
+    {
+      "id": "TOC-R002-N01",
+      "control_kind": "negative_diagonal_scale",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "TOC-R002-N02",
+      "control_kind": "singular_diagonal_scale",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "TOC-R002-N03",
+      "control_kind": "dimension_mismatch",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "TOC-R002-N04",
+      "control_kind": "invalid_original_primal_witness",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
