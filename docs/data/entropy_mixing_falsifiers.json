@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.entropy-mixing.falsifiers.r001",
+  "connection_id": "entropy-mixing",
+  "purpose": "Executable positive and premise-boundary controls for exact entropy ordering under permutation and integer pair averaging.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded entropy claim.",
+  "cases": [
+    {
+      "claim_id": "EM-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "permutation_and_integer_pair_averaging",
+      "inputs": {
+        "before": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "permuted": [
+          0,
+          0,
+          4,
+          0
+        ]
+      },
+      "expected": {
+        "before_total": 4,
+        "after_total": 4,
+        "before_product": "256",
+        "after_product": "1",
+        "permutation_comparison": 0,
+        "mixing_comparison": 1,
+        "before_entropy_bits": "0",
+        "after_entropy_bits": "2",
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "EM-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "unequal_total_counts",
+      "violated_premise": "The compared distributions must have the same positive total count",
+      "inputs": {
+        "before": [
+          4,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "before_total": 4,
+        "after_total": 3,
+        "observed": "comparison_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "EM-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "invalid_count_domain",
+      "violated_premise": "Counts must be nonnegative integers",
+      "inputs": {
+        "negative_counts": [
+          1,
+          -1
+        ],
+        "noninteger_counts": [
+          3,
+          1.0
+        ]
+      },
+      "expected": {
+        "negative_input_rejected": true,
+        "noninteger_input_rejected": true,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "EM-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "odd_pair_average",
+      "violated_premise": "The equalizing pair average must remain an integer count",
+      "inputs": {
+        "pair": [
+          2,
+          1
+        ],
+        "pair_total": 3,
+        "formal_average": "3/2"
+      },
+      "expected": {
+        "integer_average_exists": false,
+        "admissible_integer_pair_average": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "EM-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "many_to_one_reversibility_inference",
+      "violated_premise": "Entropy increase does not assert reversibility of a mixing transformation",
+      "inputs": {
+        "preimages": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "same_output": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "multiple_preimages": true,
+        "mixing_is_reversible": false,
+        "promotion": "refused"
+      }
+    }
+  ]
+}
