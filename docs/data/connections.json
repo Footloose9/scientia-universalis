@@ -542,7 +542,8 @@
           "optimum": "10",
           "certified_optimal": "true"
         },
-        "scope": "82 valid optimum certificates, 243 altered controls, 12 infeasibility witnesses and 24 negative controls."
+        "scope": "82 valid optimum certificates, 243 altered controls, 12 infeasibility witnesses and 24 negative controls.",
+        "falsification_ledger": "docs/data/lp_duality_falsifiers.json"
       }
     },
     {
