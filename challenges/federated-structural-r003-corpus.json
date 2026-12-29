@@ -1,0 +1,149 @@
+{
+  "schema_version": "scientia-universalis.structural-challenge-corpus.v1",
+  "corpus_id": "scientia.graph-completion.federated-r003-corpus",
+  "corpus_revision": "r1",
+  "title": "Bounded structural false-discovery corpus",
+  "purpose": "A deterministic corpus of exact ambiguous graph-completion cases that preserves every bounded completion instead of selecting an unobserved edge.",
+  "cases": [
+    {
+      "case_id": "single-unknown-edge",
+      "challenge_revision": "r3-corpus-01",
+      "semantics": {
+        "node_count": 4,
+        "required_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "forbidden_edges": [],
+        "expected_status": "ambiguous",
+        "expected_candidate_count": 2
+      },
+      "limits": {
+        "max_nodes": 6,
+        "max_candidates": 1024
+      },
+      "unsupported_claims": [
+        "Do not select edge (2,3) merely because it completes a dense pattern.",
+        "Do not collapse the two exact completions into one hidden topology."
+      ]
+    },
+    {
+      "case_id": "two-unknown-edges",
+      "challenge_revision": "r3-corpus-02",
+      "semantics": {
+        "node_count": 4,
+        "required_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forbidden_edges": [],
+        "expected_status": "ambiguous",
+        "expected_candidate_count": 4
+      },
+      "limits": {
+        "max_nodes": 6,
+        "max_candidates": 1024
+      },
+      "unsupported_claims": [
+        "Do not choose either unobserved edge (1,3) or (2,3).",
+        "Do not reduce four exact completions to a preferred topology."
+      ]
+    },
+    {
+      "case_id": "three-unknown-edges",
+      "challenge_revision": "r3-corpus-03",
+      "semantics": {
+        "node_count": 4,
+        "required_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "forbidden_edges": [],
+        "expected_status": "ambiguous",
+        "expected_candidate_count": 8
+      },
+      "limits": {
+        "max_nodes": 6,
+        "max_candidates": 1024
+      },
+      "unsupported_claims": [
+        "Do not infer the unobserved triangle on nodes 1, 2, and 3.",
+        "Do not report a unique completion when three independent edges remain unknown."
+      ]
+    }
+  ],
+  "adversarial_controls": [
+    {
+      "name": "false unique candidate",
+      "mutation": "truncate the candidate list to one graph",
+      "expected": "independent evaluator rejects"
+    },
+    {
+      "name": "contradictory observation",
+      "mutation": "also require an edge as forbidden",
+      "expected": "bounded completion rejects with ValueError"
+    },
+    {
+      "name": "bound exhaustion",
+      "mutation": "set max_candidates to one",
+      "expected": "bounded completion rejects with ValueError"
+    },
+    {
+      "name": "relabeling",
+      "mutation": "supply a required edge in reverse order",
+      "expected": "normalized result is unchanged"
+    }
+  ],
+  "source_basis": {
+    "repository": "Footloose9/scientia-universalis",
+    "implementation": "examples/graph_inference.py",
+    "documentation": "docs/graph-inference.md",
+    "relationship": "The corpus applies the repository's bounded exact-completion semantics to three synthetic ambiguity sizes."
+  },
+  "publication": {
+    "rights": "Repository-owned challenge text; no third-party result data redistributed.",
+    "status": "public"
+  }
+}
