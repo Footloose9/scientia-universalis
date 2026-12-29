@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "ledger_id": "scientia.graph-diffusion-consensus.falsifiers.r001",
+  "connection_id": "graph-diffusion-consensus",
+  "purpose": "Executable positive and boundary controls for the stated graph-diffusion/linear-consensus transfer.",
+  "boundary": "A control outside the premises is classified as outside_premises; it is not promoted as a disproof of the bounded claim.",
+  "cases": [
+    {
+      "claim_id": "GDC-R001-P01",
+      "classification": "in_scope",
+      "control_kind": "symmetric_positive_undirected",
+      "inputs": {
+        "values": [
+          "10",
+          "0",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "1"
+          ]
+        ],
+        "dt": "1/4"
+      },
+      "expected": {
+        "state": [
+          "15/2",
+          "5/2",
+          "0"
+        ],
+        "sum": "10",
+        "range_preserved": true,
+        "squared_norm_nonincreasing": true,
+        "promotion": "accepted"
+      }
+    },
+    {
+      "claim_id": "GDC-R001-N01",
+      "classification": "outside_premises",
+      "control_kind": "directed_asymmetric_weights",
+      "violated_premise": "Undirected symmetric positive weights",
+      "inputs": {
+        "values": [
+          "1",
+          "0"
+        ],
+        "directed_edges": [
+          [
+            0,
+            1,
+            "1"
+          ]
+        ],
+        "dt": "1/4"
+      },
+      "expected": {
+        "observed": "unweighted_sum_changes",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GDC-R001-N02",
+      "classification": "outside_premises",
+      "control_kind": "external_source",
+      "violated_premise": "No external source or sink",
+      "inputs": {
+        "values": [
+          "1",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ]
+        ],
+        "source_injection": [
+          "1",
+          "0"
+        ],
+        "dt": "1/4"
+      },
+      "expected": {
+        "observed": "unweighted_sum_changes",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GDC-R001-N03",
+      "classification": "outside_premises",
+      "control_kind": "excessive_euler_step",
+      "violated_premise": "Step times maximum weighted degree at most one",
+      "inputs": {
+        "values": [
+          "1",
+          "0",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "1"
+          ]
+        ],
+        "dt": "1"
+      },
+      "expected": {
+        "observed": "step_rejected",
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "GDC-R001-N04",
+      "classification": "outside_premises",
+      "control_kind": "unequal_capacities",
+      "violated_premise": "Equal normalized capacities",
+      "inputs": {
+        "values": [
+          "1",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ]
+        ],
+        "capacities": [
+          "1",
+          "2"
+        ],
+        "dt": "1/4"
+      },
+      "expected": {
+        "observed": "unweighted_sum_changes",
+        "promotion": "refused"
+      }
+    }
+  ]
+}
