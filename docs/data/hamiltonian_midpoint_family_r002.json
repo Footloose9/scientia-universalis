@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.hamiltonian-midpoint.r002",
+  "source_connection": "hamiltonian-midpoint",
+  "purpose": "Exhaustive bounded rational checks of exact quadratic energy preservation and time reversal for the normalized unit oscillator implicit midpoint map.",
+  "parent_ledgers": [
+    "docs/data/hamiltonian_midpoint_falsifiers.json"
+  ],
+  "parameterization": {
+    "initial_q_values": ["-2", "-1", "0", "1", "2"],
+    "initial_p_values": ["-2", "-1", "0", "1", "2"],
+    "positive_step_values": ["1/4", "1/2", "1", "2"],
+    "accepted_fixture_count": 100,
+    "factorization": "5 q values × 5 p values × 4 positive rational steps",
+    "premises": [
+      "normalized quadratic oscillator q'=p, p'=-q",
+      "implicit midpoint update",
+      "quadratic energy H(q,p)=(q^2+p^2)/2",
+      "time reversal uses the negated step"
+    ]
+  },
+  "accepted_family": {
+    "id": "HM-R002-A01",
+    "fixture_count": 100,
+    "invariants": [
+      "quadratic energy is preserved exactly",
+      "the rational midpoint map has determinant one",
+      "negating the step exactly reverses every bounded fixture"
+    ],
+    "promotion": "accepted"
+  },
+  "boundary_controls": [
+    {
+      "id": "HM-R002-N01",
+      "control_kind": "nonquadratic_hamiltonian",
+      "parent_case_id": "HM-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "HM-R002-N02",
+      "control_kind": "explicit_euler_instead_of_implicit_midpoint",
+      "parent_case_id": "HM-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "HM-R002-N03",
+      "control_kind": "same_sign_step_used_for_reversal",
+      "parent_case_id": "HM-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "HM-R002-N04",
+      "control_kind": "area_preservation_without_energy_preservation",
+      "parent_case_id": "HM-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
