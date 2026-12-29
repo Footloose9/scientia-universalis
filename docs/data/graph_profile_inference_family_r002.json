@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.graph-profile-inference.r002",
+  "source_connection": "graph-profile-inference",
+  "purpose": "Exhaustive bounded checks that graph screening profiles remain distinct from exact isomorphism and that partial observations preserve every bounded completion.",
+  "parent_ledgers": [
+    "docs/data/graph_falsifiers.json"
+  ],
+  "parameterization": {
+    "profile_graph_node_count": 4,
+    "profile_graph_fixture_count": 64,
+    "partial_graph_node_count": 3,
+    "partial_observation_fixture_count": 27,
+    "accepted_families": [
+      {
+        "id": "GF-R002-A01",
+        "fixture_count": 64,
+        "factorization": "2^6 simple graphs on four labeled nodes",
+        "invariants": [
+          "graph profiles are invariant under vertex relabeling",
+          "bounded canonical codes are invariant under vertex relabeling"
+        ]
+      },
+      {
+        "id": "GF-R002-A02",
+        "fixture_count": 27,
+        "factorization": "3^3 required/forbidden/unknown assignments over the three possible edges of a three-node graph",
+        "invariants": [
+          "every bounded completion is retained",
+          "completion count equals two to the number of unknown edges",
+          "unique status occurs only when no edge remains unknown"
+        ]
+      }
+    ],
+    "accepted_fixture_count": 91,
+    "premises": [
+      "simple undirected graphs",
+      "explicit finite node bounds",
+      "exact bounded canonicalization",
+      "unknown edges are not promoted without completion evidence"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "GF-R002-N01",
+      "control_kind": "profile_collision",
+      "parent_case_id": "GF-R001-C01-profile-collision",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GF-R002-N02",
+      "control_kind": "partial_ambiguity",
+      "parent_case_id": "GF-R001-C02-partial-ambiguity",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GF-R002-N03",
+      "control_kind": "contradictory_observation",
+      "parent_case_id": "GF-R001-C03-contradictory-observation",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GF-R002-N04",
+      "control_kind": "completion_bound",
+      "parent_case_id": "GF-R001-C04-completion-bound",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
