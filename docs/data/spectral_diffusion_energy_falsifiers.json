@@ -93,7 +93,7 @@
             "2"
           ]
         ],
-        "h": "1/4"
+        "h": "1/8"
       },
       "expected": {
         "direct_equals_unit_cycle_spectral": false,
