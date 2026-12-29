@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.joint-information.r002",
+  "source_connection": "joint-information",
+  "purpose": "Exhaustive bounded binary parity checks showing that every proper coordinate marginal can agree while the full joint support differs.",
+  "parent_ledgers": [
+    "docs/data/joint_information_falsifiers.json"
+  ],
+  "parameterization": {
+    "dimensions": [3, 4, 5, 6, 7, 8],
+    "parity_offsets": [0, 1],
+    "accepted_fixture_count": 12,
+    "factorization": "six dimensions × two affine parity offsets",
+    "premises": [
+      "uniform distribution on each finite support",
+      "binary coordinates",
+      "compare every nonempty proper coordinate subset",
+      "full joint distribution is compared separately from proper marginals"
+    ]
+  },
+  "accepted_family": {
+    "id": "JI-R002-A01",
+    "fixture_count": 12,
+    "invariants": [
+      "all proper coordinate marginal distributions agree with the full binary cube",
+      "the constrained parity support differs from the full joint support",
+      "the constrained model has one fewer entropy bit"
+    ],
+    "promotion": "accepted"
+  },
+  "boundary_controls": [
+    {
+      "id": "JI-R002-N01",
+      "control_kind": "nonuniform_support_weights",
+      "parent_case_id": "JI-R001-N01",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "JI-R002-N02",
+      "control_kind": "ternary_outcome_domain",
+      "parent_case_id": "JI-R001-N02",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "JI-R002-N03",
+      "control_kind": "incomplete_projection_coverage",
+      "parent_case_id": "JI-R001-N03",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "JI-R002-N04",
+      "control_kind": "entropy_only_joint_inference",
+      "parent_case_id": "JI-R001-N04",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
