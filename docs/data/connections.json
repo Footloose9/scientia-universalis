@@ -116,7 +116,8 @@
           ],
           "sum": "10"
         },
-        "scope": "Three-node path; 500 finite state/weight fixtures for conservation, range and squared-norm behavior. Not an empirical validation."
+        "scope": "Three-node path; 500 finite state/weight fixtures for conservation, range and squared-norm behavior. Not an empirical validation.",
+        "falsification_ledger": "docs/data/graph_diffusion_falsifiers.json"
       }
     },
     {
