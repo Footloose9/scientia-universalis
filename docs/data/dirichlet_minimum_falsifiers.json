@@ -89,7 +89,7 @@
         "right": "0",
         "r1": "-2",
         "r2": "3",
-        " " : "The stationary equation can exist, but the quadratic curvature is not positive."
+        "note": "The stationary equation can exist, but the quadratic curvature is not positive."
       },
       "expected": {
         "stationary_middle": "30",
