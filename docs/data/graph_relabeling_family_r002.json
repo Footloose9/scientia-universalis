@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ledger_type": "parameterized_family_falsification",
+  "family_id": "scientia.graph-relabeling.r002",
+  "title": "Parameterized graph-relabeling equivariance family",
+  "purpose": "Generalize the R001 consistent state, vertex, and edge permutation claim over bounded exact-rational three-vertex graphs without altering the R001 ledger.",
+  "parent_ledger": "docs/data/graph_relabeling_falsifiers.json",
+  "source_connection": "graph-relabeling",
+  "parameter_domain": {
+    "vertex_count": 3,
+    "edge_pairs": [[0, 1], [0, 2], [1, 2]],
+    "nonempty_simple_graph": true,
+    "edge_weights": [1, 2],
+    "state_entries": [-1, 0, 1],
+    "permutations": "all six bijections of three vertices",
+    "steps": ["1/8", "1/4"],
+    "arithmetic": "exact rational"
+  },
+  "accepted_family": {
+    "id": "GR-R002-A01",
+    "fixture_count": 8424,
+    "factorization": "26 weighted nonempty graphs x 27 states x 6 vertex permutations x 2 admissible steps",
+    "invariants": [
+      "consistent_state_vertex_edge_permutation_equivariance",
+      "total_state_conservation",
+      "admissible_step_replay"
+    ]
+  },
+  "boundary_controls": [
+    {
+      "id": "GR-R002-N01",
+      "control_kind": "state_only_permutation",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GR-R002-N02",
+      "control_kind": "changed_edge_weight",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GR-R002-N03",
+      "control_kind": "non_bijective_vertex_mapping",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "GR-R002-N04",
+      "control_kind": "edge_mapping_inconsistent_with_state",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    }
+  ]
+}
