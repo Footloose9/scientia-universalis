@@ -797,7 +797,8 @@
           "energy_before": "2",
           "energy_after": "2"
         },
-        "scope": "16 composed basis pairs, 144 oscillator cases and an untransformed-norm counterexample."
+        "scope": "16 composed basis pairs, 144 oscillator cases and an untransformed-norm counterexample.",
+        "falsification_ledger": "docs/data/coordinate_hamiltonian_falsifiers.json"
       }
     },
     {
