@@ -883,7 +883,8 @@
           ],
           "optimum": "10"
         },
-        "scope": "36 witness/scale cases, including invalid witnesses, and four sequential-versus-composed scale cases."
+        "scope": "36 witness/scale cases, including invalid witnesses, and four sequential-versus-composed scale cases.",
+        "falsification_ledger": "docs/data/transport_optimization_certificates_falsifiers.json"
       }
     }
   ]
