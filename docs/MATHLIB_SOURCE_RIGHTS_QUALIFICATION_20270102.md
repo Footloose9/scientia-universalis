@@ -26,7 +26,7 @@ Qualification:
 
 ## Shared dependency boundary
 
-CSLib and Formal Conjectures both declare Mathlib as a dependency. This record qualifies Mathlib’s root source boundary only; it does not qualify every dependency or artifact in either downstream project.
+CSLib and Formal Conjectures both declare Mathlib as a dependency. This record qualifies Mathlib’s root source boundary only; it does not qualify every dependency or artifact in either downstream project. See the [Lean4 rights qualification](LEAN4_SOURCE_RIGHTS_QUALIFICATION_20270102.md) for the shared toolchain’s root and bundled-release boundary.
 
 ## Repository metadata boundary
 
