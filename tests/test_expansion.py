@@ -35,6 +35,23 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(step([10,0,0],[(0,1,1),(1,2,1)],Fraction(1,4)),
                          (Fraction(15,2), Fraction(5,2), Fraction(0)))
 
+    def test_empty_state_boundary_is_rejected(self):
+        ledger = json.loads(
+            (ROOT / "docs/data/graph_diffusion_falsifiers.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        case = next(
+            row for row in ledger["cases"] if row["claim_id"] == "GDC-R001-N06"
+        )
+        with self.assertRaisesRegex(ValueError, "Nonempty state"):
+            step(
+                case["inputs"]["values"],
+                case["inputs"]["edges"],
+                Fraction(case["inputs"]["dt"]),
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
+
     def test_diffusion_conservation_and_range(self):
         for x in itertools.product(range(-2,3),repeat=3):
             for w1,w2 in itertools.product((1,2),repeat=2):
