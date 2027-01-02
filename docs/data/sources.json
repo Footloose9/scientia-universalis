@@ -134,7 +134,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root BSD-style terms observed at the pinned revision; bundled components and copied files require separate review. See docs/PINNED_SOURCE_RIGHTS_QUALIFICATION_20261229.md."
     },
     {
       "id": "scipy",
@@ -164,7 +164,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Distribution and component terms observed at the pinned revision; item-level review remains required. See docs/PINNED_SOURCE_RIGHTS_QUALIFICATION_20261229.md."
     },
     {
       "id": "networkx",
@@ -179,7 +179,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root 3-clause BSD terms observed at the pinned revision; file-level notices and downstream data require separate review. See docs/PINNED_SOURCE_RIGHTS_QUALIFICATION_20261229.md."
     },
     {
       "id": "einsteinpy",
