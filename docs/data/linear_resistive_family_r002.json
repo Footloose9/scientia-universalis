@@ -66,6 +66,13 @@
       "parent_case_id": "LRN-R001-N04",
       "expected_classification": "outside_premises",
       "expected_promotion": "refused"
+    },
+    {
+      "id": "LRN-R002-N05",
+      "control_kind": "negative_resistance",
+      "parent_case_id": "LRN-R001-N05",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
     }
   ]
 }
