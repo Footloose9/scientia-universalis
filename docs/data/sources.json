@@ -44,7 +44,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root Apache-2.0 terms observed at the pinned revision; Mathlib, Lean, inherited packages, and toolchain boundaries require separate review. See docs/PHYSLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md."
     },
     {
       "id": "formal-conjectures",
