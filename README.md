@@ -12,11 +12,14 @@ Federate scientific libraries rather than duplicate them. Preserve source revisi
 - [Contributing](CONTRIBUTING.md)
 
 ## Reproduce locally
-Python 3.10+; standard library only.
+Python 3.10+; the runtime examples use the standard library. Node.js is required for the atlas syntax check.
+
+The validation commands below match the hosted workflow:
 
 ```sh
 python examples/resistive_network.py
-python -m unittest discover -s tests -v
+python3 -B -m unittest discover -s tests -v
+node --check docs/atlas.js
 python -m http.server 8000 --directory docs
 ```
 
