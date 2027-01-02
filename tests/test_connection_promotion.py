@@ -67,7 +67,7 @@ class ConnectionPromotionGateTests(unittest.TestCase):
         )
         self.assertEqual(
             result["summaries"]["entropy-mixing"],
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
         self.assertEqual(
             result["summaries"]["spectral-diffusion-energy"],
