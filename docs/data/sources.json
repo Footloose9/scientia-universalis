@@ -233,21 +233,21 @@
       "url": "https://physics.nist.gov/cuu/Constants/",
       "scope": "Physical constants and uncertainties; resolve release and units before numerical use.",
       "revision": null,
-      "rights": "Review applicable terms; reference only."
+      "rights": "Rights unresolved for reuse on the reviewed pages; reference only."
     },
     {
       "id": "bipm-si",
       "url": "https://www.bipm.org/en/publications/si-brochure",
       "scope": "SI units; identify edition before citation.",
-      "revision": null,
-      "rights": "Review applicable terms; reference only."
+      "revision": "9th edition (2019), version 4.01 revised June 2026",
+      "rights": "CC BY 4.0; attribution required; linked only."
     },
     {
       "id": "arxiv",
       "url": "https://arxiv.org/",
       "scope": "Research discovery; distinguish paper versions and individual licenses.",
       "revision": null,
-      "rights": "Reference only; item-specific terms."
+      "rights": "Item/version-specific license required; reference only."
     },
     {
       "id": "msc2020",
@@ -260,15 +260,15 @@
       "id": "physh",
       "url": "https://physh-alpha.aps.org/",
       "scope": "Physics classification reference; not copied into this atlas.",
-      "revision": null,
-      "rights": "Review applicable terms; reference only."
+      "revision": "2.8.0",
+      "rights": "CC0 1.0 for concepts, relationships and identifiers; 'PhySH' name-use permission remains separate; linked only."
     },
     {
       "id": "openstax",
       "url": "https://openstax.org/subjects/science",
       "scope": "Open scientific textbooks; check individual edition and rights.",
       "revision": null,
-      "rights": "Item-level licensing; reference only."
+      "rights": "CC BY-NC-SA 4.0 collection terms; item/edition pin required; reference only."
     }
   ]
 }
