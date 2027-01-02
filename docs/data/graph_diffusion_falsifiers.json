@@ -150,6 +150,30 @@
         "observed": "unweighted_sum_changes",
         "promotion": "refused"
       }
+    },
+    {
+      "claim_id": "GDC-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "negative_explicit_step",
+      "violated_premise": "Nonnegative explicit step",
+      "inputs": {
+        "values": [
+          "1",
+          "0"
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            "1"
+          ]
+        ],
+        "dt": "-1/4"
+      },
+      "expected": {
+        "outcome": "step_rejected",
+        "promotion": "refused"
+      }
     }
   ]
 }

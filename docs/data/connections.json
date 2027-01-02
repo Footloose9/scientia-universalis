@@ -73,6 +73,7 @@
         "Equal normalized capacities",
         "Undirected symmetric positive weights",
         "No external source or sink",
+        "Nonnegative explicit step",
         "Step times maximum weighted degree at most one"
       ],
       "invariants": [
