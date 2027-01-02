@@ -202,14 +202,14 @@
       "repository": "astropy/astropy",
       "url": "https://github.com/astropy/astropy",
       "branch": "main",
-      "revision": "4570def0d4e09c4e4c54a45de0bc7377e883f17a",
+      "revision": "4570def0d4e09c4e54a45de0bc7377e883f17a",
       "repository_license": "BSD-3-Clause",
       "archived": false,
       "scope": "Astronomical data, units and coordinate calculations.",
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root BSD-3-Clause terms observed at the pinned revision; licenses/ records derived works, distributed components, and datasets requiring separate review. See docs/ASTROPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md."
     },
     {
       "id": "qutip",
