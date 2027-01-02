@@ -55,7 +55,7 @@ class LinearResistiveFamilyR002Tests(unittest.TestCase):
              for row in self.family["parameterization"]["accepted_families"]],
             [1225, 4900],
         )
-        self.assertEqual(len(self.family["boundary_controls"]), 4)
+        self.assertEqual(len(self.family["boundary_controls"]), 5)
         self.assertEqual(
             validate_ledger(
                 self.parent, connection_id="linear-resistive-network"
