@@ -12,7 +12,7 @@
     "kind": "original",
     "upstream_refs": [],
     "local_changes_summary": "Repository-specific evidence-led conformance declaration adopted; domain behavior unchanged.",
-    "reviewed_commit": "9933c18ab762f58229a09ca368a8dff7fce848b2"
+    "reviewed_commit": "ca22e5687b342a76fa2f83eb3214c5983618d55b"
   },
   "license": {
     "spdx_expression": "Apache-2.0",
@@ -65,7 +65,7 @@
       "python3 -B -m unittest discover -s tests -v",
       "node --check docs/atlas.js"
     ],
-    "last_reviewed_commit": "9933c18ab762f58229a09ca368a8dff7fce848b2",
+    "last_reviewed_commit": "ca22e5687b342a76fa2f83eb3214c5983618d55b",
     "limitations": [
       "The atlas is not exhaustive and does not imply endorsement.",
       "Scientific claims remain bounded by source, method, uncertainty, and revision.",
