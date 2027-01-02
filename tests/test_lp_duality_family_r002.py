@@ -55,7 +55,7 @@ class LpDualityFamilyR002Tests(unittest.TestCase):
              for row in self.family["accepted_families"]],
             [81, 18],
         )
-        self.assertEqual(len(self.family["boundary_controls"]), 4)
+        self.assertEqual(len(self.family["boundary_controls"]), 5)
         self.assertEqual(
             validate_ledger(self.parent, connection_id="lp-duality"),
             {"accepted": 1, "refused": 5, "case_count": 6},
