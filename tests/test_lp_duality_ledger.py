@@ -25,7 +25,7 @@ class LpDualityLedgerTests(unittest.TestCase):
     def test_ledger_has_one_acceptance_and_four_refusals(self):
         self.assertEqual(
             validate_ledger(self.ledger, connection_id="lp-duality"),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_matching_witnesses_certify_optimality_and_infeasibility(self):
@@ -94,6 +94,19 @@ class LpDualityLedgerTests(unittest.TestCase):
         self.assertEqual(str(result["primal_value"]), case["expected"]["primal_value"])
         self.assertEqual(str(result["dual_value"]), case["expected"]["dual_value"])
         self.assertFalse(result["certified_optimal"])
+
+    def test_witness_dimension_mismatch_is_rejected(self):
+        case = self.ledger["cases"][5]
+        inputs = case["inputs"]
+        with self.assertRaisesRegex(ValueError, "Witness dimensions"):
+            lp_certificate(
+                inputs["A"],
+                inputs["b"],
+                inputs["c"],
+                inputs["x"],
+                inputs["y"],
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
 
     def test_rational_certificate_does_not_certify_integer_optimum(self):
         case = self.ledger["cases"][4]

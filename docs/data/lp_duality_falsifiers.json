@@ -220,6 +220,37 @@
         "same_problem": false,
         "promotion": "refused"
       }
+    },
+    {
+      "claim_id": "LPD-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "witness_dimension_mismatch",
+      "violated_premise": "Nonempty rectangular dimensions and witness dimensions must match",
+      "inputs": {
+        "A": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "b": [
+          "2"
+        ],
+        "c": [
+          "1",
+          "1"
+        ],
+        "x": [
+          "1"
+        ],
+        "y": [
+          "1"
+        ]
+      },
+      "expected": {
+        "outcome": "input_rejected",
+        "promotion": "refused"
+      }
     }
   ]
 }

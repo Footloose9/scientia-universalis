@@ -494,7 +494,8 @@
       "premises": [
         "Ax <= b and x >= 0",
         "Dual A transpose y >= c and y >= 0",
-        "Exact rational coefficients"
+        "Exact rational coefficients",
+        "Nonempty rectangular dimensions and witness dimensions match"
       ],
       "invariants": [
         "Weak duality",

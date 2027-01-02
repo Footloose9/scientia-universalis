@@ -58,7 +58,7 @@ class LpDualityFamilyR002Tests(unittest.TestCase):
         self.assertEqual(len(self.family["boundary_controls"]), 4)
         self.assertEqual(
             validate_ledger(self.parent, connection_id="lp-duality"),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_diagonal_primal_dual_grid(self):
@@ -165,6 +165,17 @@ class LpDualityFamilyR002Tests(unittest.TestCase):
         self.assertTrue(result["dual_feasible"])
         self.assertNotEqual(result["primal_value"], result["dual_value"])
         self.assertFalse(result["certified_optimal"])
+
+        mismatch = self.parent_cases["LPD-R001-N05"]
+        inputs = mismatch["inputs"]
+        with self.assertRaisesRegex(ValueError, "Witness dimensions"):
+            lp_certificate(
+                inputs["A"],
+                inputs["b"],
+                inputs["c"],
+                inputs["x"],
+                inputs["y"],
+            )
 
         integer = self.parent_cases["LPD-R001-N04"]
         inputs = integer["inputs"]
