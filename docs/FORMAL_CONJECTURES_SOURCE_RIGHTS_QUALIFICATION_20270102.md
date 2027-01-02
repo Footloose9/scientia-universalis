@@ -12,7 +12,7 @@ This is a provenance and rights-status record, not legal advice, SPDX reclassifi
 
 ## Findings
 
-The pinned root `LICENSE` file contains the Apache License, Version 2.0. The pinned `lakefile.toml` declares Mathlib as a dependency at revision `v4.33.1`. Mathlib’s terms and any other toolchain or package terms are outside this root-license observation and require separate review.
+The pinned root `LICENSE` file contains the Apache License, Version 2.0. The pinned `lakefile.toml` declares Mathlib as a dependency at revision `v4.33.1`. Mathlib’s terms and any other toolchain or package terms are outside this root-license observation and require separate review. See the [Mathlib rights qualification](MATHLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md).
 
 The pinned `README.md` describes the repository as a collection of formalized conjecture statements in Lean using Mathlib. It also warns that formalizing a mathematical statement without a proof can introduce inaccuracies and that formalization is not, by itself, a correctness or proof claim.
 

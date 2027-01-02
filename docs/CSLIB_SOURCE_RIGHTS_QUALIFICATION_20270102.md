@@ -14,7 +14,7 @@ This is a provenance and rights-status record, not legal advice, SPDX reclassifi
 
 The pinned root `LICENSE` file contains the Apache License, Version 2.0. A recursive tree inspection of the exact pinned revision found `LICENSE` as the license-related file and did not identify a separate notice or license inventory by path. That observation is not a complete file-level or dependency audit.
 
-The pinned `lakefile.toml` declares Mathlib as a dependency at revision `v4.37.0-rc2`. The dependency’s terms and any other toolchain or package terms are outside this root-license observation and require separate review.
+The pinned `lakefile.toml` declares Mathlib as a dependency at revision `v4.37.0-rc2`. The dependency’s terms and any other toolchain or package terms are outside this root-license observation and require separate review. See the [Mathlib rights qualification](MATHLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md).
 
 The pinned `README.md` describes CSLib as a Lean library for Computer Science and provides dependency-use instructions. That description does not establish the rights or correctness of the referenced dependency.
 
