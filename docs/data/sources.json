@@ -149,7 +149,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root BSD-style terms observed at the pinned revision; bundled components and dependency notices require separate review. See docs/SCIPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md."
     },
     {
       "id": "sagemath",
