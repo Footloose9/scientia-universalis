@@ -23,7 +23,7 @@ class ConnectionPromotionGateTests(unittest.TestCase):
     def test_current_ledger_has_mechanical_dispositions(self):
         self.assertEqual(
             load_and_validate(),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_catalogue_scans_every_linked_ledger(self):
