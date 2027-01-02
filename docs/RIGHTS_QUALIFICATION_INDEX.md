@@ -22,6 +22,7 @@ This index distinguishes direct evidence recorded for selected exact revisions f
 | [Lean4](LEAN4_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `lean4` | Exact pinned Apache-2.0 root license, bundled-release license record, toolchain file, and lockfile were observed. | Bundled libraries, binary releases, toolchain inputs, and individual artifacts require separate review. |
 | [Physlib](PHYSLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `physlib` | Exact pinned Apache-2.0 license, README, dependency declarations, resolved manifest, and toolchain were observed. | Mathlib, Lean, inherited packages, non-fixed toolchain, version discrepancy, and individual artifacts require separate review. |
 | [OpenAI Math](OPENAI_MATH_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `openai-math` | Exact pinned Apache-2.0 root license, formalization catalogue, Lean dependency declaration, resolved manifest, and toolchain were observed. | Manuscripts, PDFs, TeX, formal proofs, reasoning traces, 59 dependencies, and item-level terms require separate review. |
+| [SciLean](SCILEAN_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `scilean` | Exact pinned Apache-2.0 license, README, dependency declaration, resolved manifest, and toolchain were observed. | LeanBLAS, Mathlib, transitive dependencies, OpenBLAS/FFI, release artifacts, and individual items require separate review. |
 
 Direct license evidence supplements the catalogue’s repository-level metadata. It does not establish that every file, dependency, generated artifact, dataset, or release artifact has identical terms.
 
@@ -37,11 +38,7 @@ The record does not convert any resource into imported data or a dependency.
 
 ## Remaining source reviews
 
-No dedicated exact-artifact qualification record has yet been added for:
-
-`scilean`.
-
-These entries retain their existing repository metadata, exact revisions, and `reference_only` acquisition status. The absence of a dedicated qualification record is not a finding that their rights are absent or established.
+All current catalogue source entries now have dedicated exact-revision qualification records. Every entry remains `reference_only`, and these records do not eliminate item-level, dependency-level, or component-level rights review.
 
 ## Operating boundary
 
