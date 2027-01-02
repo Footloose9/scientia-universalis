@@ -14,7 +14,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Root Apache-2.0 and formalization-catalogue terms observed at the pinned revision; manuscript, PDF, TeX, Lean artifacts, 59 dependencies, toolchain, and item-level terms require separate review. See docs/OPENAI_MATH_SOURCE_RIGHTS_QUALIFICATION_20270102.md."
     },
     {
       "id": "mathlib",
