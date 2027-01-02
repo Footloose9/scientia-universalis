@@ -75,6 +75,16 @@ class GraphDiffusionFalsificationLedgerTests(unittest.TestCase):
         self.assertNotEqual(sum(result), sum(Fraction(value) for value in case["inputs"]["values"]))
         self.assertEqual(case["expected"]["promotion"], "refused")
 
+    def test_negative_step_is_rejected(self):
+        case = self.cases["GDC-R001-N05"]
+        with self.assertRaisesRegex(ValueError, "nonnegative step"):
+            step(
+                case["inputs"]["values"],
+                case["inputs"]["edges"],
+                case["inputs"]["dt"],
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
+
     def test_excessive_step_is_rejected(self):
         case = self.cases["GDC-R001-N03"]
         with self.assertRaisesRegex(ValueError, "convex-combination bound"):
