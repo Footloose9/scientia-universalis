@@ -71,6 +71,7 @@
       },
       "premises": [
         "Equal normalized capacities",
+        "Nonempty finite state",
         "Undirected symmetric positive weights",
         "No external source or sink",
         "Nonnegative explicit step",
