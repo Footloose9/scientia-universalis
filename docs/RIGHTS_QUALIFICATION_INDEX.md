@@ -13,6 +13,7 @@ This index distinguishes direct evidence recorded for selected exact revisions f
 | [SymPy, SageMath, and NetworkX](PINNED_SOURCE_RIGHTS_QUALIFICATION_20261229.md) | `sympy`, `sagemath`, `networkx` | Exact pinned root license files and bundled/component notices were observed. | Repository-level `NOASSERTION` values remain unchanged. Component, file, and downstream-data terms require separate review. |
 | [SciPy](SCIPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `scipy` | Exact pinned root license and license-inventory files were observed. | Bundled components, dependencies, release artifacts, and historical headers require separate review. |
 | [EinsteinPy](EINSTEINPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `einsteinpy` | Exact pinned `COPYING` file was observed. | Dependency and item-level terms require separate review; no complete dependency audit is claimed. |
+| [Astropy](ASTROPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `astropy` | Exact pinned root license, license-directory README, and packaging metadata were observed. | Derived works, distributed components, datasets, dependencies, and release artifacts require separate review. |
 
 Direct license evidence supplements the catalogue’s repository-level metadata. It does not establish that every file, dependency, generated artifact, dataset, or release artifact has identical terms.
 
@@ -30,7 +31,7 @@ The record does not convert any resource into imported data or a dependency.
 
 No dedicated exact-artifact qualification record has yet been added for:
 
-`openai-math`, `mathlib`, `physlib`, `formal-conjectures`, `scilean`, `cslib`, `lean4`, `comparator`, `astropy`, and `qutip`.
+`openai-math`, `mathlib`, `physlib`, `formal-conjectures`, `scilean`, `cslib`, `lean4`, `comparator`, and `qutip`.
 
 These entries retain their existing repository metadata, exact revisions, and `reference_only` acquisition status. The absence of a dedicated qualification record is not a finding that their rights are absent or established.
 
