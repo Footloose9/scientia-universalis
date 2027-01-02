@@ -119,7 +119,7 @@
       "observed_on": "2026-12-13",
       "acquisition": "reference_only",
       "verification": "upstream_metadata_observed",
-      "rights": "Repository-level license metadata; check individual artifacts before redistribution."
+      "rights": "Apache-2.0 terms observed at the pinned revision; archived status, external tools, and item-level terms require separate review. See docs/COMPARATOR_SOURCE_RIGHTS_QUALIFICATION_20270102.md."
     },
     {
       "id": "sympy",
