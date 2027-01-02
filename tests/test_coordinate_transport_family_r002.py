@@ -20,7 +20,7 @@ class CoordinateTransportFamilyR002Tests(unittest.TestCase):
     def test_manifests_are_bounded_and_mechanical(self):
         self.assertEqual(self.coordinate["family_id"], "scientia.coordinate-hamiltonian.r002")
         self.assertEqual(self.coordinate["accepted_family"]["fixture_count"], 1728)
-        self.assertEqual(len(self.coordinate["boundary_controls"]), 4)
+        self.assertEqual(len(self.coordinate["boundary_controls"]), 5)
         self.assertEqual(self.transport["family_id"], "scientia.transport-optimization-certificates.r002")
         self.assertEqual(self.transport["accepted_family"]["fixture_count"], 243)
         self.assertEqual(len(self.transport["boundary_controls"]), 4)
@@ -52,6 +52,9 @@ class CoordinateTransportFamilyR002Tests(unittest.TestCase):
     def test_coordinate_boundary_controls_are_refused(self):
         with self.assertRaises(ValueError):
             oscillator_in_basis((1, 0), ((1, 2), (2, 4)), 1)
+
+        with self.assertRaises(ValueError):
+            oscillator_in_basis((1, 0), ((1, 0, 0), (0, 1, 0)), 1)
 
         correct, _, _ = oscillator_in_basis((1, 0), ((2, 0), (0, 1)), 1)
         one_sided = (correct[0], correct[1] / 2)

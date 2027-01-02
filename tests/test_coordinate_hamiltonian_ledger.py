@@ -35,7 +35,7 @@ class CoordinateHamiltonianLedgerTests(unittest.TestCase):
                 self.ledger,
                 connection_id="coordinate-hamiltonian",
             ),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_consistent_coordinate_map_preserves_transformed_energy(self):
@@ -52,6 +52,14 @@ class CoordinateHamiltonianLedgerTests(unittest.TestCase):
     def test_singular_basis_is_rejected(self):
         with self.assertRaises(ValueError):
             oscillator_in_basis(*self._inputs(self.cases["CH-R001-N01"]))
+
+    def test_dimension_mismatch_basis_is_rejected(self):
+        case = self.cases["CH-R001-N05"]
+        u, P, h = self._inputs(case)
+        with self.assertRaises(ValueError):
+            oscillator_in_basis(u, P, h)
+        self.assertEqual(case["expected"]["observed"], "dimension_rejected")
+        self.assertEqual(case["expected"]["promotion"], "refused")
 
     def test_one_sided_coordinate_update_is_not_equivalent(self):
         case = self.cases["CH-R001-N02"]
