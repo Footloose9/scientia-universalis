@@ -12,6 +12,6 @@ The second accepted family applies four common endpoint scaling values to the
 same 1,225 base fixtures. Flow and middle potential scale exactly, confirming
 the bounded linear superposition claim.
 
-The four R001 boundary controls remain explicit and refused: nonpositive
-resistance, an internal injection, nonlinear resistance, and unfixed boundary
-potentials.
+The five R001 boundary controls remain explicit and refused: zero and
+negative resistance, an internal injection, nonlinear resistance, and unfixed
+boundary potentials.

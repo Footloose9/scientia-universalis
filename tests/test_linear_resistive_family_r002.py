@@ -60,7 +60,7 @@ class LinearResistiveFamilyR002Tests(unittest.TestCase):
             validate_ledger(
                 self.parent, connection_id="linear-resistive-network"
             ),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_balance_and_interpolation_grid(self):
@@ -123,6 +123,15 @@ class LinearResistiveFamilyR002Tests(unittest.TestCase):
                 nonpositive["inputs"]["right"],
                 nonpositive["inputs"]["r1"],
                 nonpositive["inputs"]["r2"],
+            )
+
+        negative = self.parent_cases["LRN-R001-N05"]
+        with self.assertRaises(ValueError):
+            solve_series(
+                negative["inputs"]["left"],
+                negative["inputs"]["right"],
+                negative["inputs"]["r1"],
+                negative["inputs"]["r2"],
             )
 
         injection = self.parent_cases["LRN-R001-N02"]

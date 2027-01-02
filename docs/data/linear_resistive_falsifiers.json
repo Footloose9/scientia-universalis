@@ -97,6 +97,22 @@
         "unique_solutions": true,
         "promotion": "refused"
       }
+    },
+    {
+      "claim_id": "LRN-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "negative_resistance",
+      "violated_premise": "Positive constant resistance",
+      "inputs": {
+        "left": "10",
+        "right": "0",
+        "r1": "-1",
+        "r2": "1"
+      },
+      "expected": {
+        "observed": "solver_rejects",
+        "promotion": "refused"
+      }
     }
   ]
 }
