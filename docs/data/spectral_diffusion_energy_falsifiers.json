@@ -154,6 +154,25 @@
         "direct_equals_incorrect": false,
         "promotion": "refused"
       }
+    },
+    {
+      "claim_id": "SDE-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "negative_step",
+      "violated_premise": "The explicit step must satisfy 0 <= h <= 1/2",
+      "inputs": {
+        "state": [
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        "h": "-1/4"
+      },
+      "expected": {
+        "observed": "spectral_step_rejected",
+        "promotion": "refused"
+      }
     }
   ]
 }

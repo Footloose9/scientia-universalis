@@ -26,7 +26,7 @@ class SpectralDiffusionEnergyLedgerTests(unittest.TestCase):
                 self.ledger,
                 connection_id="spectral-diffusion-energy",
             ),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_accepted_case_matches_direct_update_and_energy_fixture(self):
@@ -65,6 +65,15 @@ class SpectralDiffusionEnergyLedgerTests(unittest.TestCase):
                 case["inputs"]["state"],
                 Q(case["inputs"]["h"]),
             )
+
+    def test_negative_step_is_rejected(self):
+        case = self.cases["SDE-R001-N05"]
+        with self.assertRaises(ValueError):
+            spectral_cycle_step(
+                case["inputs"]["state"],
+                Q(case["inputs"]["h"]),
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
 
     def test_changed_weights_are_not_unit_cycle_spectral_evidence(self):
         case = self.cases["SDE-R001-N02"]
