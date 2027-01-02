@@ -41,7 +41,7 @@ class LinearResistiveFalsificationLedgerTests(unittest.TestCase):
     def test_ledger_has_mechanical_dispositions(self):
         self.assertEqual(
             validate_ledger(self.ledger, connection_id="linear-resistive-network"),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_positive_fixture_replays_exactly(self):
@@ -57,6 +57,17 @@ class LinearResistiveFalsificationLedgerTests(unittest.TestCase):
 
     def test_nonpositive_resistance_is_rejected(self):
         case = self.cases["LRN-R001-N01"]
+        with self.assertRaisesRegex(ValueError, "positive"):
+            solve_series(
+                case["inputs"]["left"],
+                case["inputs"]["right"],
+                case["inputs"]["r1"],
+                case["inputs"]["r2"],
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
+
+    def test_negative_resistance_is_rejected(self):
+        case = self.cases["LRN-R001-N05"]
         with self.assertRaisesRegex(ValueError, "positive"):
             solve_series(
                 case["inputs"]["left"],
