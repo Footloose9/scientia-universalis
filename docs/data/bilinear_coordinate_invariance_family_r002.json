@@ -8,14 +8,49 @@
   "source_connection": "bilinear-coordinate-invariance",
   "parameter_domain": {
     "form_family": [
-      [[2, 1], [1, 3]],
-      [[1, 0], [0, 2]],
-      [[2, -1], [1, 1]]
+      [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     ],
-    "basis_entries": [-1, 0, 1],
+    "basis_entries": [
+      -1,
+      0,
+      1
+    ],
     "basis_dimension": "2x2",
     "basis_determinant_nonzero": true,
-    "vector_entries": [-1, 0, 1],
+    "vector_entries": [
+      -1,
+      0,
+      1
+    ],
     "arithmetic": "exact rational"
   },
   "accepted_family": {
@@ -50,6 +85,12 @@
     {
       "id": "BCI-R002-N04",
       "control_kind": "ordinary_euclidean_norm_transfer",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
+    },
+    {
+      "id": "BCI-R002-N05",
+      "control_kind": "dimension_mismatch",
       "expected_classification": "outside_premises",
       "expected_promotion": "refused"
     }
