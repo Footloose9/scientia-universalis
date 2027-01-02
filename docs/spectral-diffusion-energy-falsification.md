@@ -10,9 +10,9 @@ The cycle Laplacian has Fourier eigenvalues (0,2,4,2). Consequently, the four DF
 
 For the published fixture ((4,0,0,0)) with (h=1/4), the direct and spectral updates both equal ((2,1,0,1)); the cycle Dirichlet energy falls from 16 to 2 while the total remains 4.
 
-The four refused controls identify the boundaries:
+The five refused controls identify the boundaries:
 
-- a step above (1/2) is outside the admissible explicit-update domain;
+- a step below zero or above (1/2) is outside the admissible explicit-update domain;
 - changing unit weights invalidates the stated four-cycle spectrum;
 - at (h=1/2), the alternating mode flips sign without energy decay, so nonincrease is not strict decrease;
 - omitting the inverse DFT factor (1/4) breaks the direct/spectral equality and mass scale.
