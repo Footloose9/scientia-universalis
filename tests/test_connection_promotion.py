@@ -31,7 +31,7 @@ class ConnectionPromotionGateTests(unittest.TestCase):
         self.assertEqual(result["linked_ledgers"], 14)
         self.assertEqual(
             result["summaries"]["graph-diffusion-consensus"],
-            {"accepted": 1, "refused": 5, "case_count": 6},
+            {"accepted": 1, "refused": 6, "case_count": 7},
         )
         self.assertEqual(
             result["summaries"]["linear-resistive-network"],
