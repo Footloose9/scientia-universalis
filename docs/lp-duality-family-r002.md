@@ -13,6 +13,7 @@ constraints are (x \\le u) and (-x \\le -v), with (v>u). A scaled
 nonnegative witness ((s,s)) has zero transposed constraint coefficient and a
 strictly negative (b^T y), proving infeasibility exactly.
 
-The four R001 boundary controls remain explicit and refused: infeasible
+The five R001 boundary controls remain explicit and refused: infeasible
 primal witness, infeasible dual witness, unequal primal and dual objectives,
-and an integer-restricted problem that is not the encoded rational problem.
+an integer-restricted problem that is not the encoded rational problem, and
+mismatched witness dimensions.
