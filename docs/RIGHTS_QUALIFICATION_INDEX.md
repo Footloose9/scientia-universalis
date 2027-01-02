@@ -20,6 +20,7 @@ This index distinguishes direct evidence recorded for selected exact revisions f
 | [Formal Conjectures](FORMAL_CONJECTURES_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `formal-conjectures` | Exact pinned Apache-2.0 license, README, and dependency metadata were observed. | Mathlib, individual artifacts, and formalization accuracy require separate review. |
 | [Mathlib](MATHLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `mathlib` | Exact pinned Apache-2.0 license, README, dependency declarations, and resolved manifest were observed. | Resolved dependencies, toolchain, and individual artifacts require separate review. |
 | [Lean4](LEAN4_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `lean4` | Exact pinned Apache-2.0 root license, bundled-release license record, toolchain file, and lockfile were observed. | Bundled libraries, binary releases, toolchain inputs, and individual artifacts require separate review. |
+| [Physlib](PHYSLIB_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `physlib` | Exact pinned Apache-2.0 license, README, dependency declarations, resolved manifest, and toolchain were observed. | Mathlib, Lean, inherited packages, non-fixed toolchain, version discrepancy, and individual artifacts require separate review. |
 
 Direct license evidence supplements the catalogue’s repository-level metadata. It does not establish that every file, dependency, generated artifact, dataset, or release artifact has identical terms.
 
@@ -37,7 +38,7 @@ The record does not convert any resource into imported data or a dependency.
 
 No dedicated exact-artifact qualification record has yet been added for:
 
-`openai-math`, `physlib`, and `scilean`.
+`openai-math` and `scilean`.
 
 These entries retain their existing repository metadata, exact revisions, and `reference_only` acquisition status. The absence of a dedicated qualification record is not a finding that their rights are absent or established.
 
