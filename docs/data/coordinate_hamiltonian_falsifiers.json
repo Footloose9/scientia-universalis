@@ -87,6 +87,21 @@
         "ordinary_norm_preserved": false,
         "promotion": "refused"
       }
+    },
+    {
+      "claim_id": "CH-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "dimension_mismatch",
+      "violated_premise": "The coordinate transformation must be a two-dimensional 2x2 basis",
+      "inputs": {
+        "u": ["1", "0"],
+        "P": [["1", "0", "0"], ["0", "1", "0"]],
+        "h": "1"
+      },
+      "expected": {
+        "observed": "dimension_rejected",
+        "promotion": "refused"
+      }
     }
   ]
 }
