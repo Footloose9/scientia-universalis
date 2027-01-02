@@ -1,0 +1,39 @@
+# Rights qualification index
+
+Status: working provenance index; not legal clearance, certification, or permission to redistribute third-party material.
+
+Updated 2027-01-02 UTC.
+
+This index distinguishes direct evidence recorded for selected exact revisions from the remaining item-level and component-level review work. Every catalogue entry remains `reference_only`; no third-party source material is copied into Scientia.
+
+## Pinned source records
+
+| Record | Covered entries | Evidence recorded | Remaining boundary |
+| --- | --- | --- | --- |
+| [SymPy, SageMath, and NetworkX](PINNED_SOURCE_RIGHTS_QUALIFICATION_20261229.md) | `sympy`, `sagemath`, `networkx` | Exact pinned root license files and bundled/component notices were observed. | Repository-level `NOASSERTION` values remain unchanged. Component, file, and downstream-data terms require separate review. |
+| [SciPy](SCIPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `scipy` | Exact pinned root license and license-inventory files were observed. | Bundled components, dependencies, release artifacts, and historical headers require separate review. |
+| [EinsteinPy](EINSTEINPY_SOURCE_RIGHTS_QUALIFICATION_20270102.md) | `einsteinpy` | Exact pinned `COPYING` file was observed. | Dependency and item-level terms require separate review; no complete dependency audit is claimed. |
+
+Direct license evidence supplements the catalogue’s repository-level metadata. It does not establish that every file, dependency, generated artifact, dataset, or release artifact has identical terms.
+
+## Reference-resource record
+
+[Reference-resource rights qualification](REFERENCE_RESOURCE_RIGHTS_QUALIFICATION_20261229.md) covers the six non-GitHub resources:
+
+- BIPM, MSC2020, PhySH, and OpenStax have collection-level terms observed, with attribution, name-use, noncommercial, share-alike, or item/edition limits retained as applicable;
+- arXiv remains item/version-specific;
+- NIST reuse rights remain unresolved on the reviewed pages.
+
+The record does not convert any resource into imported data or a dependency.
+
+## Remaining source reviews
+
+No dedicated exact-artifact qualification record has yet been added for:
+
+`openai-math`, `mathlib`, `physlib`, `formal-conjectures`, `scilean`, `cslib`, `lean4`, `comparator`, `astropy`, and `qutip`.
+
+These entries retain their existing repository metadata, exact revisions, and `reference_only` acquisition status. The absence of a dedicated qualification record is not a finding that their rights are absent or established.
+
+## Operating boundary
+
+A future qualification should identify the exact source revision and license evidence, preserve applicable notices, distinguish repository-level terms from component or item terms, and state what was not reviewed. No catalogue license label should be silently upgraded, and no external material should be copied or redistributed without a separate rights determination.
