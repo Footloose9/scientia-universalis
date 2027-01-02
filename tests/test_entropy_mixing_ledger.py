@@ -22,7 +22,7 @@ class EntropyMixingLedgerTests(unittest.TestCase):
     def test_ledger_has_one_acceptance_and_four_refusals(self):
         self.assertEqual(
             validate_ledger(self.ledger, connection_id="entropy-mixing"),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_permutation_is_equal_and_pair_averaging_increases_entropy(self):
@@ -53,6 +53,17 @@ class EntropyMixingLedgerTests(unittest.TestCase):
             entropy_product(inputs["negative_counts"])
         with self.assertRaises(ValueError):
             entropy_product(inputs["noninteger_counts"])
+
+    def test_empty_and_zero_total_counts_are_rejected(self):
+        case = self.ledger["cases"][5]
+        inputs = case["inputs"]
+        with self.assertRaises(ValueError):
+            entropy_product(inputs["empty_counts"])
+        with self.assertRaises(ValueError):
+            entropy_product(inputs["zero_counts"])
+        self.assertTrue(case["expected"]["empty_input_rejected"])
+        self.assertTrue(case["expected"]["zero_input_rejected"])
+        self.assertEqual(case["expected"]["promotion"], "refused")
 
     def test_odd_pair_has_no_integer_equalizing_average(self):
         case = self.ledger["cases"][3]

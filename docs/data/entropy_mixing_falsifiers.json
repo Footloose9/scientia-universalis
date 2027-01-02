@@ -76,7 +76,7 @@
         ],
         "noninteger_counts": [
           3,
-          1.0
+          1.5
         ]
       },
       "expected": {
@@ -128,6 +128,24 @@
       "expected": {
         "multiple_preimages": true,
         "mixing_is_reversible": false,
+        "promotion": "refused"
+      }
+    },
+    {
+      "claim_id": "EM-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "nonpositive_total_counts",
+      "violated_premise": "The compared distributions must have the same positive total count",
+      "inputs": {
+        "empty_counts": [],
+        "zero_counts": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "empty_input_rejected": true,
+        "zero_input_rejected": true,
         "promotion": "refused"
       }
     }

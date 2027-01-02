@@ -62,6 +62,13 @@
       "parent_case_id": "EM-R001-N04",
       "expected_classification": "outside_premises",
       "expected_promotion": "refused"
+    },
+    {
+      "id": "EM-R002-N05",
+      "control_kind": "nonpositive_total_counts",
+      "parent_case_id": "EM-R001-N05",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
     }
   ]
 }
