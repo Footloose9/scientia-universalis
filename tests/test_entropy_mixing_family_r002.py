@@ -38,7 +38,7 @@ class EntropyMixingFamilyR002Tests(unittest.TestCase):
             [row["fixture_count"] for row in self.family["parameterization"]["accepted_families"]],
             [209, 552],
         )
-        self.assertEqual(len(self.family["boundary_controls"]), 4)
+        self.assertEqual(len(self.family["boundary_controls"]), 5)
 
     def test_all_bounded_permutations_are_entropy_equal(self):
         count = 0
@@ -92,6 +92,20 @@ class EntropyMixingFamilyR002Tests(unittest.TestCase):
             entropy_product(case["inputs"]["negative_counts"])
         with self.assertRaises(ValueError):
             entropy_product(case["inputs"]["noninteger_counts"])
+        self.assertEqual(control["expected_classification"], "outside_premises")
+        self.assertEqual(control["expected_promotion"], "refused")
+
+    def test_nonpositive_total_control_is_refused(self):
+        control = self.family["boundary_controls"][4]
+        case = next(
+            row for row in self.parent["cases"]
+            if row["claim_id"] == control["parent_case_id"]
+        )
+        from examples.variational_certificates import entropy_product
+        with self.assertRaises(ValueError):
+            entropy_product(case["inputs"]["empty_counts"])
+        with self.assertRaises(ValueError):
+            entropy_product(case["inputs"]["zero_counts"])
         self.assertEqual(control["expected_classification"], "outside_premises")
         self.assertEqual(control["expected_promotion"], "refused")
 
