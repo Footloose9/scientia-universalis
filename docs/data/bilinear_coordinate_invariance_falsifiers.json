@@ -253,6 +253,49 @@
           2
         ]
       }
+    },
+    {
+      "claim_id": "BCI-R001-N05",
+      "classification": "outside_premises",
+      "control_kind": "dimension_mismatch",
+      "violated_premise": "Two-dimensional basis and form",
+      "inputs": {
+        "G": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "P": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "u": [
+          1,
+          2
+        ],
+        "v": [
+          2,
+          -1
+        ]
+      },
+      "expected": {
+        "outcome": "ValueError",
+        "error": "Two-dimensional example",
+        "promotion": "refused"
+      }
     }
   ]
 }

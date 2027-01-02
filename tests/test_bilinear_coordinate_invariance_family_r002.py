@@ -36,7 +36,7 @@ class BilinearCoordinateInvarianceFamilyR002Tests(unittest.TestCase):
             "scientia.bilinear-coordinate-invariance.r002",
         )
         self.assertEqual(self.ledger["accepted_family"]["fixture_count"], 11664)
-        self.assertEqual(len(self.ledger["boundary_controls"]), 4)
+        self.assertEqual(len(self.ledger["boundary_controls"]), 5)
         for control in self.ledger["boundary_controls"]:
             self.assertEqual(control["expected_classification"], "outside_premises")
             self.assertEqual(control["expected_promotion"], "refused")
@@ -83,6 +83,15 @@ class BilinearCoordinateInvarianceFamilyR002Tests(unittest.TestCase):
             change_bilinear_basis(g, matrix(((1, 2), (2, 4))))
         self.assertEqual(
             self.ledger["boundary_controls"][0]["expected_promotion"],
+            "refused",
+        )
+
+    def test_dimension_mismatch_control_is_refused(self):
+        g = matrix(self.ledger["parameter_domain"]["form_family"][0])
+        with self.assertRaisesRegex(ValueError, "Two-dimensional example"):
+            change_bilinear_basis(g, matrix(((1, 0, 0), (0, 1, 0))))
+        self.assertEqual(
+            self.ledger["boundary_controls"][4]["expected_promotion"],
             "refused",
         )
 

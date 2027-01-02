@@ -52,6 +52,12 @@
       "control_kind": "ordinary_euclidean_norm_transfer",
       "expected_classification": "outside_premises",
       "expected_promotion": "refused"
+    },
+    {
+      "id": "BCI-R002-N05",
+      "control_kind": "dimension_mismatch",
+      "expected_classification": "outside_premises",
+      "expected_promotion": "refused"
     }
   ]
 }

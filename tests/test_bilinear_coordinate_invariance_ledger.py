@@ -39,7 +39,7 @@ class BilinearCoordinateInvarianceLedgerTests(unittest.TestCase):
             validate_ledger(
                 self.ledger, connection_id="bilinear-coordinate-invariance"
             ),
-            {"accepted": 1, "refused": 4, "case_count": 5},
+            {"accepted": 1, "refused": 5, "case_count": 6},
         )
 
     def test_consistent_congruence_preserves_scalar(self):
@@ -73,6 +73,15 @@ class BilinearCoordinateInvarianceLedgerTests(unittest.TestCase):
     def test_singular_basis_change_is_rejected(self):
         case = self.cases["BCI-R001-N01"]
         with self.assertRaisesRegex(ValueError, "Singular basis change"):
+            change_bilinear_basis(
+                matrix(case["inputs"]["G"]),
+                matrix(case["inputs"]["P"]),
+            )
+        self.assertEqual(case["expected"]["promotion"], "refused")
+
+    def test_dimension_mismatch_basis_is_rejected(self):
+        case = self.cases["BCI-R001-N05"]
+        with self.assertRaisesRegex(ValueError, "Two-dimensional example"):
             change_bilinear_basis(
                 matrix(case["inputs"]["G"]),
                 matrix(case["inputs"]["P"]),
